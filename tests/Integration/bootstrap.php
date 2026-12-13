@@ -21,7 +21,7 @@ require_once $phinomath_tests_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
-		require dirname( __DIR__, 2 ) . '/phinomath-financial-calculators.php';
+		require dirname( __DIR__, 2 ) . '/phinomath.php';
 	}
 );
 

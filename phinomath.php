@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Phinomath – Financial Calculators
- * Plugin URI:        https://github.com/wpgenius/phinomath-financial-calculators
+ * Plugin URI:        https://github.com/wpgenius/phinomath
  * Description:       SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode.
  * Version:           1.1.8
  * Requires at least: 6.6
@@ -10,7 +10,7 @@
  * Author URI:        https://wpgenius.in
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       phinomath-financial-calculators
+ * Text Domain:       phinomath
  * Domain Path:       /languages
  *
  * @package WPGenius\Phinomath

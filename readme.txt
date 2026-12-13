@@ -25,11 +25,11 @@ Phinomath adds financial calculators to your site. Visitors move a slider or typ
 = Add a calculator =
 
 * **Block**: add the "Phinomath Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
-* **Shortcode**: `[calculator type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
+* **Shortcode**: `[phinomath_calculator type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
 
 Set a field's starting value or limits in the shortcode with the field name, plus `_min`, `_max` or `_step` for its limits:
 
-`[calculator type="emi" principal="2500000" years="15" years_max="25"]`
+`[phinomath_calculator type="emi" principal="2500000" years="15" years_max="25"]`
 
 Several calculators can be placed on one page.
 
@@ -57,7 +57,7 @@ Phinomath doesn't collect, store or send any visitor data. Calculations run in t
 
 1. In Plugins → Add New, search for "Phinomath", or upload the zip.
 2. Activate the plugin.
-3. Add the "Phinomath Calculator" block to a page, or paste a shortcode such as `[calculator type="sip"]`.
+3. Add the "Phinomath Calculator" block to a page, or paste a shortcode such as `[phinomath_calculator type="sip"]`.
 4. Optionally, set the currency, colours and limits in Settings → Phinomath.
 
 == Frequently Asked Questions ==
@@ -87,7 +87,7 @@ All bundled code is GPL-compatible, loaded from your own site (no CDN), with its
 
 Their licence notices are in `THIRD-PARTY-NOTICES.txt`.
 
-The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/phinomath-financial-calculators).
+The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/phinomath).
 
 = Is my data deleted when I delete the plugin? =
 
@@ -149,7 +149,7 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 * Enhancement: SWP (systematic withdrawal) calculator
 * Enhancement: Goal calculator: the monthly investment a goal needs, after inflation
 * Enhancement: EMI calculator with a yearly repayment schedule
-* Enhancement: Shortcode: [calculator type="…"] with per-field values and limits
+* Enhancement: Shortcode: [phinomath_calculator type="…"] with per-field values and limits
 * Enhancement: Phinomath Calculator block, with a variation for each calculator
 * Enhancement: Several calculators can share one page
 * Enhancement: Settings: currency, digit grouping, colours, disclaimer and limits

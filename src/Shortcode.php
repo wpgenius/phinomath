@@ -1,9 +1,9 @@
 <?php
 /**
- * The [calculator] shortcode.
+ * The [phinomath_calculator] shortcode.
  *
- *     [calculator type="sip"]
- *     [calculator type="emi" principal="2500000" years="15" years_max="25"]
+ *     [phinomath_calculator type="sip"]
+ *     [phinomath_calculator type="emi" principal="2500000" years="15" years_max="25"]
  *
  * type: sip, lumpsum, swp, goal or emi.
  * Any field of that calculator can be set: `<field>` for its starting value,
@@ -30,7 +30,7 @@ class Shortcode extends Api {
 	/**
 	 * Shortcode tag.
 	 */
-	const TAG = 'calculator';
+	const TAG = 'phinomath_calculator';
 
 	/**
 	 * Register the shortcode.
@@ -40,7 +40,7 @@ class Shortcode extends Api {
 	}
 
 	/**
-	 * Register [calculator].
+	 * Register [phinomath_calculator].
 	 *
 	 * @return void
 	 */
@@ -107,9 +107,9 @@ class Shortcode extends Api {
 		$types = implode( ', ', array_keys( Registry::all() ) );
 		$text  = '' === $type
 			/* translators: %s: list of calculator types, e.g. "sip, lumpsum, emi". */
-			? sprintf( __( 'Phinomath: add a calculator type, e.g. [calculator type="sip"]. Types: %s.', 'phinomath-financial-calculators' ), $types )
+			? sprintf( __( 'Phinomath: add a calculator type, e.g. [phinomath_calculator type="sip"]. Types: %s.', 'phinomath' ), $types )
 			/* translators: 1: the type that was asked for, 2: list of calculator types. */
-			: sprintf( __( 'Phinomath: there is no "%1$s" calculator. Types: %2$s.', 'phinomath-financial-calculators' ), $type, $types );
+			: sprintf( __( 'Phinomath: there is no "%1$s" calculator. Types: %2$s.', 'phinomath' ), $type, $types );
 
 		return '<p class="phinomath-notice">' . esc_html( $text ) . '</p>';
 	}

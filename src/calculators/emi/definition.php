@@ -13,11 +13,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 50,
-	'title'       => __( 'EMI calculator', 'phinomath-financial-calculators' ),
-	'description' => __( 'The monthly instalment (EMI) of a loan, and how much of it is interest.', 'phinomath-financial-calculators' ),
+	'title'       => __( 'EMI calculator', 'phinomath' ),
+	'description' => __( 'The monthly instalment (EMI) of a loan, and how much of it is interest.', 'phinomath' ),
 	'fields'      => array(
 		'principal'  => array(
-			'label'   => __( 'Loan amount', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Loan amount', 'phinomath' ),
 			'unit'    => 'money',
 			'default' => 1000000,
 			'min'     => 10000,
@@ -25,7 +25,7 @@ return array(
 			'step'    => 10000,
 		),
 		'annualRate' => array(
-			'label'   => __( 'Interest rate (per year)', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Interest rate (per year)', 'phinomath' ),
 			'unit'    => 'percent',
 			'default' => 9,
 			'min'     => 1,
@@ -33,7 +33,7 @@ return array(
 			'step'    => 0.05,
 		),
 		'years'      => array(
-			'label'   => __( 'Loan tenure', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Loan tenure', 'phinomath' ),
 			'unit'    => 'years',
 			'default' => 20,
 			'min'     => 1,
@@ -43,35 +43,35 @@ return array(
 	),
 	'results'     => array(
 		'emi'           => array(
-			'label'     => __( 'Monthly EMI', 'phinomath-financial-calculators' ),
+			'label'     => __( 'Monthly EMI', 'phinomath' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 		'principal'     => array(
-			'label' => __( 'Principal amount', 'phinomath-financial-calculators' ),
+			'label' => __( 'Principal amount', 'phinomath' ),
 		),
 		'totalInterest' => array(
-			'label' => __( 'Total interest', 'phinomath-financial-calculators' ),
+			'label' => __( 'Total interest', 'phinomath' ),
 			'words' => true,
 		),
 		'totalPayment'  => array(
-			'label' => __( 'Total amount payable', 'phinomath-financial-calculators' ),
+			'label' => __( 'Total amount payable', 'phinomath' ),
 			'words' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Principal and interest in the total amount payable', 'phinomath-financial-calculators' ),
+		'label'  => __( 'Principal and interest in the total amount payable', 'phinomath' ),
 		'series' => array(
-			'principal'     => __( 'Principal', 'phinomath-financial-calculators' ),
-			'totalInterest' => __( 'Interest', 'phinomath-financial-calculators' ),
+			'principal'     => __( 'Principal', 'phinomath' ),
+			'totalInterest' => __( 'Interest', 'phinomath' ),
 		),
 	),
 	'table'       => array(
-		'label'   => __( 'Yearly repayment schedule', 'phinomath-financial-calculators' ),
+		'label'   => __( 'Yearly repayment schedule', 'phinomath' ),
 		'columns' => array(
-			'principalPaid' => __( 'Principal paid', 'phinomath-financial-calculators' ),
-			'interestPaid'  => __( 'Interest paid', 'phinomath-financial-calculators' ),
-			'balance'       => __( 'Balance', 'phinomath-financial-calculators' ),
+			'principalPaid' => __( 'Principal paid', 'phinomath' ),
+			'interestPaid'  => __( 'Interest paid', 'phinomath' ),
+			'balance'       => __( 'Balance', 'phinomath' ),
 		),
 	),
 );

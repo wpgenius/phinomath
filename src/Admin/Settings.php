@@ -50,65 +50,65 @@ class Settings extends Api {
 	public static function fields() {
 		$sections = array(
 			'numbers'    => array(
-				'title'       => __( 'Numbers and currency', 'phinomath-financial-calculators' ),
-				'description' => __( 'How amounts are written in every calculator.', 'phinomath-financial-calculators' ),
+				'title'       => __( 'Numbers and currency', 'phinomath' ),
+				'description' => __( 'How amounts are written in every calculator.', 'phinomath' ),
 				'fields'      => array(
 					'currency_symbol'   => array(
 						'type'    => 'text',
-						'label'   => __( 'Currency symbol', 'phinomath-financial-calculators' ),
+						'label'   => __( 'Currency symbol', 'phinomath' ),
 						'default' => '₹',
 					),
 					'currency_position' => array(
 						'type'    => 'select',
-						'label'   => __( 'Symbol position', 'phinomath-financial-calculators' ),
+						'label'   => __( 'Symbol position', 'phinomath' ),
 						'default' => 'before',
 						'options' => array(
-							'before' => __( 'Before the amount (₹1,500)', 'phinomath-financial-calculators' ),
-							'after'  => __( 'After the amount (1,500 €)', 'phinomath-financial-calculators' ),
+							'before' => __( 'Before the amount (₹1,500)', 'phinomath' ),
+							'after'  => __( 'After the amount (1,500 €)', 'phinomath' ),
 						),
 					),
 					'number_system'     => array(
 						'type'    => 'select',
-						'label'   => __( 'Digit grouping', 'phinomath-financial-calculators' ),
+						'label'   => __( 'Digit grouping', 'phinomath' ),
 						'default' => 'indian',
 						'options' => array(
-							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'phinomath-financial-calculators' ),
-							'international' => __( 'International: 1,234,567 (million, billion)', 'phinomath-financial-calculators' ),
+							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'phinomath' ),
+							'international' => __( 'International: 1,234,567 (million, billion)', 'phinomath' ),
 						),
 					),
 					'amount_in_words'   => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Amounts in words', 'phinomath-financial-calculators' ),
-						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'phinomath-financial-calculators' ),
+						'label'       => __( 'Amounts in words', 'phinomath' ),
+						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'phinomath' ),
 						'default'     => 1,
 					),
 				),
 			),
 			'look'       => array(
-				'title'  => __( 'Colours', 'phinomath-financial-calculators' ),
+				'title'  => __( 'Colours', 'phinomath' ),
 				'fields' => array(
 					'accent_color'   => array(
 						'type'        => 'color',
-						'label'       => __( 'Main colour', 'phinomath-financial-calculators' ),
-						'description' => __( 'Highlighted result, sliders and the first chart series.', 'phinomath-financial-calculators' ),
+						'label'       => __( 'Main colour', 'phinomath' ),
+						'description' => __( 'Highlighted result, sliders and the first chart series.', 'phinomath' ),
 						'default'     => '#2271b1',
 					),
 					'accent_color_2' => array(
 						'type'        => 'color',
-						'label'       => __( 'Second colour', 'phinomath-financial-calculators' ),
-						'description' => __( 'The second chart series.', 'phinomath-financial-calculators' ),
+						'label'       => __( 'Second colour', 'phinomath' ),
+						'description' => __( 'The second chart series.', 'phinomath' ),
 						'default'     => '#b3501d',
 					),
 				),
 			),
 			'disclaimer' => array(
-				'title'  => __( 'Disclaimer', 'phinomath-financial-calculators' ),
+				'title'  => __( 'Disclaimer', 'phinomath' ),
 				'fields' => array(
 					'disclaimer' => array(
 						'type'        => 'textarea',
-						'label'       => __( 'Text under every calculator', 'phinomath-financial-calculators' ),
-						'description' => __( 'Leave empty to show no disclaimer.', 'phinomath-financial-calculators' ),
-						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath-financial-calculators' ),
+						'label'       => __( 'Text under every calculator', 'phinomath' ),
+						'description' => __( 'Leave empty to show no disclaimer.', 'phinomath' ),
+						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath' ),
 					),
 				),
 			),
@@ -118,14 +118,14 @@ class Settings extends Api {
 			$sections[ 'calculator_' . $type ] = array(
 				'title'       => $definition['title'],
 				'description' => sprintf(
-					/* translators: %s: shortcode, e.g. [calculator type="sip"]. */
-					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'phinomath-financial-calculators' ),
-					'[calculator type="' . $type . '"]'
+					/* translators: %s: shortcode, e.g. [phinomath_calculator type="sip"]. */
+					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'phinomath' ),
+					'[phinomath_calculator type="' . $type . '"]'
 				),
 				'fields'      => array(
 					'limits_' . $type => array(
 						'type'       => 'limits',
-						'label'      => __( 'Values', 'phinomath-financial-calculators' ),
+						'label'      => __( 'Values', 'phinomath' ),
 						'calculator' => $type,
 						'default'    => array(),
 					),
@@ -134,12 +134,12 @@ class Settings extends Api {
 		}
 
 		$sections['advanced'] = array(
-			'title'  => __( 'Advanced', 'phinomath-financial-calculators' ),
+			'title'  => __( 'Advanced', 'phinomath' ),
 			'fields' => array(
 				'delete_data' => array(
 					'type'        => 'checkbox',
-					'label'       => __( 'Delete data on uninstall', 'phinomath-financial-calculators' ),
-					'description' => __( 'When the plugin is deleted, also delete its settings.', 'phinomath-financial-calculators' ),
+					'label'       => __( 'Delete data on uninstall', 'phinomath' ),
+					'description' => __( 'When the plugin is deleted, also delete its settings.', 'phinomath' ),
 					'default'     => 0,
 				),
 			),
@@ -189,8 +189,8 @@ class Settings extends Api {
 	 */
 	public function add_page() {
 		add_options_page(
-			__( 'Phinomath', 'phinomath-financial-calculators' ),
-			__( 'Phinomath', 'phinomath-financial-calculators' ),
+			__( 'Phinomath', 'phinomath' ),
+			__( 'Phinomath', 'phinomath' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_page' )
@@ -488,7 +488,7 @@ class Settings extends Api {
 		}
 
 		if ( ! empty( $field['vars'] ) ) {
-			echo '<p class="description">' . esc_html__( 'You can use:', 'phinomath-financial-calculators' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
+			echo '<p class="description">' . esc_html__( 'You can use:', 'phinomath' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
 		}
 	}
 
@@ -508,13 +508,13 @@ class Settings extends Api {
 			return;
 		}
 		$columns = array(
-			'default' => __( 'Starting value', 'phinomath-financial-calculators' ),
-			'min'     => __( 'Lowest', 'phinomath-financial-calculators' ),
-			'max'     => __( 'Highest', 'phinomath-financial-calculators' ),
-			'step'    => __( 'Step', 'phinomath-financial-calculators' ),
+			'default' => __( 'Starting value', 'phinomath' ),
+			'min'     => __( 'Lowest', 'phinomath' ),
+			'max'     => __( 'Highest', 'phinomath' ),
+			'step'    => __( 'Step', 'phinomath' ),
 		);
 
-		printf( '<table class="phinomath-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'phinomath-financial-calculators' ) );
+		printf( '<table class="phinomath-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'phinomath' ) );
 		foreach ( $columns as $label ) {
 			echo '<th scope="col">' . esc_html( $label ) . '</th>';
 		}
@@ -530,7 +530,7 @@ class Settings extends Api {
 					esc_attr( $saved ),
 					esc_attr( (string) ( 0 + $def[ $prop ] ) ),
 					/* translators: 1: field name, e.g. "Monthly investment"; 2: column, e.g. "Lowest". */
-					esc_attr( sprintf( __( '%1$s: %2$s', 'phinomath-financial-calculators' ), $def['label'], $label ) )
+					esc_attr( sprintf( __( '%1$s: %2$s', 'phinomath' ), $def['label'], $label ) )
 				);
 			}
 			echo '</tr>';

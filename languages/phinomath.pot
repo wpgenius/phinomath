@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Phinomath – Financial Calculators 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/phinomath-financial-calculators\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/phinomath\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,30 +12,30 @@ msgstr ""
 "POT-Creation-Date: 2026-11-26T11:15:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: phinomath-financial-calculators\n"
+"X-Domain: phinomath\n"
 
 #. Plugin Name of the plugin
-#: phinomath-financial-calculators.php:3
+#: phinomath.php:3
 msgid "Phinomath – Financial Calculators"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: phinomath-financial-calculators.php:4
-msgid "https://github.com/wpgenius/phinomath-financial-calculators"
+#: phinomath.php:4
+msgid "https://github.com/wpgenius/phinomath"
 msgstr ""
 
 #. Description of the plugin
-#: phinomath-financial-calculators.php:5
+#: phinomath.php:5
 msgid "SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode."
 msgstr ""
 
 #. Author of the plugin
-#: phinomath-financial-calculators.php:9
+#: phinomath.php:9
 msgid "Team WPGenius"
 msgstr ""
 
 #. Author URI of the plugin
-#: phinomath-financial-calculators.php:10
+#: phinomath.php:10
 msgid "https://wpgenius.in"
 msgstr ""
 
@@ -124,7 +124,7 @@ msgstr ""
 msgid "Results are estimates based on the values you enter. They are not financial advice."
 msgstr ""
 
-#. translators: %s: shortcode, e.g. [calculator type="sip"].
+#. translators: %s: shortcode, e.g. [phinomath_calculator type="sip"].
 #: src/Admin/Settings.php:122
 #, php-format
 msgid "Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them."
@@ -688,7 +688,7 @@ msgstr ""
 #. translators: %s: list of calculator types, e.g. "sip, lumpsum, emi".
 #: src/Shortcode.php:110
 #, php-format
-msgid "Phinomath: add a calculator type, e.g. [calculator type=\"sip\"]. Types: %s."
+msgid "Phinomath: add a calculator type, e.g. [phinomath_calculator type=\"sip\"]. Types: %s."
 msgstr ""
 
 #. translators: 1: the type that was asked for, 2: list of calculator types.

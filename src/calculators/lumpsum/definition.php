@@ -12,11 +12,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 20,
-	'title'       => __( 'Lump-sum calculator', 'phinomath-financial-calculators' ),
-	'description' => __( 'What a one-time investment grows to.', 'phinomath-financial-calculators' ),
+	'title'       => __( 'Lump-sum calculator', 'phinomath' ),
+	'description' => __( 'What a one-time investment grows to.', 'phinomath' ),
 	'fields'      => array(
 		'amount'     => array(
-			'label'   => __( 'Investment amount', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Investment amount', 'phinomath' ),
 			'unit'    => 'money',
 			'default' => 100000,
 			'min'     => 1000,
@@ -24,7 +24,7 @@ return array(
 			'step'    => 1000,
 		),
 		'annualRate' => array(
-			'label'   => __( 'Expected return rate (per year)', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Expected return rate (per year)', 'phinomath' ),
 			'unit'    => 'percent',
 			'default' => 12,
 			'min'     => 1,
@@ -32,7 +32,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'      => array(
-			'label'   => __( 'Time period', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Time period', 'phinomath' ),
 			'unit'    => 'years',
 			'default' => 10,
 			'min'     => 1,
@@ -42,24 +42,24 @@ return array(
 	),
 	'results'     => array(
 		'invested' => array(
-			'label' => __( 'Amount invested', 'phinomath-financial-calculators' ),
+			'label' => __( 'Amount invested', 'phinomath' ),
 			'words' => true,
 		),
 		'returns'  => array(
-			'label' => __( 'Estimated returns', 'phinomath-financial-calculators' ),
+			'label' => __( 'Estimated returns', 'phinomath' ),
 			'words' => true,
 		),
 		'total'    => array(
-			'label'     => __( 'Total value', 'phinomath-financial-calculators' ),
+			'label'     => __( 'Total value', 'phinomath' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Amount invested and total value by year', 'phinomath-financial-calculators' ),
+		'label'  => __( 'Amount invested and total value by year', 'phinomath' ),
 		'series' => array(
-			'invested' => __( 'Amount invested', 'phinomath-financial-calculators' ),
-			'total'    => __( 'Total value', 'phinomath-financial-calculators' ),
+			'invested' => __( 'Amount invested', 'phinomath' ),
+			'total'    => __( 'Total value', 'phinomath' ),
 		),
 	),
 );

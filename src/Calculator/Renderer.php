@@ -63,8 +63,8 @@ class Renderer {
 			'table'    => $definition['table']['columns'],
 			'messages' => $definition['messages'],
 			'i18n'     => array(
-				'year'  => __( 'Year', 'phinomath-financial-calculators' ),
-				'error' => __( 'Please check the values entered.', 'phinomath-financial-calculators' ),
+				'year'  => __( 'Year', 'phinomath' ),
+				'error' => __( 'Please check the values entered.', 'phinomath' ),
 			),
 		);
 		$words    = Words::number_words();
@@ -108,7 +108,7 @@ class Renderer {
 
 		$html .= '<p class="phinomath-sr-only" aria-live="polite" data-phinomath-status></p>';
 
-		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath-financial-calculators' ) );
+		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath' ) );
 		if ( '' !== trim( $disclaimer ) ) {
 			$html .= '<p class="phinomath-disclaimer">' . esc_html( $disclaimer ) . '</p>';
 		}
@@ -262,12 +262,12 @@ class Renderer {
 				$spoken = '%';
 				break;
 			case 'years':
-				$suffix = _x( 'yr', 'years, short unit after a number', 'phinomath-financial-calculators' );
-				$spoken = __( 'years', 'phinomath-financial-calculators' );
+				$suffix = _x( 'yr', 'years, short unit after a number', 'phinomath' );
+				$spoken = __( 'years', 'phinomath' );
 				break;
 			case 'months':
-				$suffix = _x( 'mo', 'months, short unit after a number', 'phinomath-financial-calculators' );
-				$spoken = __( 'months', 'phinomath-financial-calculators' );
+				$suffix = _x( 'mo', 'months, short unit after a number', 'phinomath' );
+				$spoken = __( 'months', 'phinomath' );
 				break;
 		}
 
@@ -334,7 +334,7 @@ class Renderer {
 	 */
 	private static function chart( $id, $label, $table_label = '' ) {
 		$caption = '' !== $table_label ? $table_label : $label;
-		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'phinomath-financial-calculators' );
+		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'phinomath' );
 		$html    = '<figure class="phinomath-chart">';
 		$html   .= '<div class="phinomath-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
 		$html   .= '<details class="phinomath-table">';

@@ -13,7 +13,7 @@
     "investment",
     "loan"
   ],
-  "textdomain": "phinomath-financial-calculators",
+  "textdomain": "phinomath",
   "attributes": {
     "type": {
       "type": "string",

@@ -12,11 +12,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 40,
-	'title'       => __( 'Goal calculator', 'phinomath-financial-calculators' ),
-	'description' => __( 'The monthly investment needed to reach a goal by a chosen year.', 'phinomath-financial-calculators' ),
+	'title'       => __( 'Goal calculator', 'phinomath' ),
+	'description' => __( 'The monthly investment needed to reach a goal by a chosen year.', 'phinomath' ),
 	'fields'      => array(
 		'presentCost'    => array(
-			'label'   => __( 'Cost of the goal today', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Cost of the goal today', 'phinomath' ),
 			'unit'    => 'money',
 			'default' => 1000000,
 			'min'     => 10000,
@@ -24,7 +24,7 @@ return array(
 			'step'    => 10000,
 		),
 		'currentSavings' => array(
-			'label'   => __( 'Savings already put aside', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Savings already put aside', 'phinomath' ),
 			'unit'    => 'money',
 			'default' => 100000,
 			'min'     => 0,
@@ -32,7 +32,7 @@ return array(
 			'step'    => 10000,
 		),
 		'inflationRate'  => array(
-			'label'   => __( 'Inflation (per year)', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Inflation (per year)', 'phinomath' ),
 			'unit'    => 'percent',
 			'default' => 6,
 			'min'     => 0,
@@ -40,7 +40,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'annualRate'     => array(
-			'label'   => __( 'Expected return rate (per year)', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Expected return rate (per year)', 'phinomath' ),
 			'unit'    => 'percent',
 			'default' => 10,
 			'min'     => 1,
@@ -48,7 +48,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'          => array(
-			'label'   => __( 'Years to reach the goal', 'phinomath-financial-calculators' ),
+			'label'   => __( 'Years to reach the goal', 'phinomath' ),
 			'unit'    => 'years',
 			'default' => 5,
 			'min'     => 1,
@@ -58,30 +58,30 @@ return array(
 	),
 	'results'     => array(
 		'targetYear'         => array(
-			'label'  => __( 'Goal year', 'phinomath-financial-calculators' ),
+			'label'  => __( 'Goal year', 'phinomath' ),
 			'format' => 'text',
 		),
 		'futureCost'         => array(
-			'label' => __( 'Cost of the goal in that year', 'phinomath-financial-calculators' ),
+			'label' => __( 'Cost of the goal in that year', 'phinomath' ),
 			'words' => true,
 		),
 		'savingsFutureValue' => array(
-			'label' => __( 'Your savings will grow to', 'phinomath-financial-calculators' ),
+			'label' => __( 'Your savings will grow to', 'phinomath' ),
 		),
 		'monthlyInvestment'  => array(
-			'label'     => __( 'Invest every month', 'phinomath-financial-calculators' ),
+			'label'     => __( 'Invest every month', 'phinomath' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Cost of the goal and what you will have, by year', 'phinomath-financial-calculators' ),
+		'label'  => __( 'Cost of the goal and what you will have, by year', 'phinomath' ),
 		'series' => array(
-			'goalCost' => __( 'Cost of the goal', 'phinomath-financial-calculators' ),
-			'total'    => __( 'Savings and investments', 'phinomath-financial-calculators' ),
+			'goalCost' => __( 'Cost of the goal', 'phinomath' ),
+			'total'    => __( 'Savings and investments', 'phinomath' ),
 		),
 	),
 	'messages'    => array(
-		'covered' => __( 'Your savings already cover this goal. No monthly investment is needed.', 'phinomath-financial-calculators' ),
+		'covered' => __( 'Your savings already cover this goal. No monthly investment is needed.', 'phinomath' ),
 	),
 );
