@@ -1,9 +1,9 @@
 {
-	"name": "wpgenius/phinomath-financial-calculators",
+	"name": "wpgenius/phinomath",
 	"description": "Phinomath – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",
 	"type": "wordpress-plugin",
 	"license": "GPL-3.0-or-later",
-	"homepage": "https://github.com/wpgenius/phinomath-financial-calculators",
+	"homepage": "https://github.com/wpgenius/phinomath",
 	"require": {
 		"php": ">=7.4"
 	},
@@ -34,7 +34,7 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/phinomath-financial-calculators.pot --slug=phinomath-financial-calculators --domain=phinomath-financial-calculators --exclude=vendor,node_modules,blocks,tests,src/vendor,release,.claude",
+		"make-pot": "wp i18n make-pot . languages/phinomath.pot --slug=phinomath --domain=phinomath --exclude=vendor,node_modules,blocks,tests,src/vendor,release,.claude",
 		"test": "phpunit",
 		"phpstan": "phpstan analyse --memory-limit=1G"
 	},

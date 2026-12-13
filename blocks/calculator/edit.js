@@ -57,10 +57,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const definition = all[ type ];
 	const options = [
 		{
-			label: __(
-				'Choose a calculator',
-				'phinomath-financial-calculators'
-			),
+			label: __( 'Choose a calculator', 'phinomath' ),
 			value: '',
 		},
 		...Object.entries( all ).map( ( [ value, calc ] ) => ( {
@@ -77,7 +74,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const picker = (
 		<SelectControl
-			label={ __( 'Calculator', 'phinomath-financial-calculators' ) }
+			label={ __( 'Calculator', 'phinomath' ) }
 			value={ type }
 			options={ options }
 			onChange={ chooseType }
@@ -106,12 +103,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody
-					title={ __(
-						'Calculator',
-						'phinomath-financial-calculators'
-					) }
-				>
+				<PanelBody title={ __( 'Calculator', 'phinomath' ) }>
 					{ picker }
 					{ definition?.description && (
 						<p className="description">
@@ -130,43 +122,31 @@ export default function Edit( { attributes, setAttributes } ) {
 								<p className="description">
 									{ __(
 										'Leave a box empty to use the calculator’s own value.',
-										'phinomath-financial-calculators'
+										'phinomath'
 									) }
 								</p>
 								{ numberInput(
 									key,
 									'default',
-									__(
-										'Starting value',
-										'phinomath-financial-calculators'
-									),
+									__( 'Starting value', 'phinomath' ),
 									field
 								) }
 								{ numberInput(
 									key,
 									'min',
-									__(
-										'Lowest value',
-										'phinomath-financial-calculators'
-									),
+									__( 'Lowest value', 'phinomath' ),
 									field
 								) }
 								{ numberInput(
 									key,
 									'max',
-									__(
-										'Highest value',
-										'phinomath-financial-calculators'
-									),
+									__( 'Highest value', 'phinomath' ),
 									field
 								) }
 								{ numberInput(
 									key,
 									'step',
-									__(
-										'Step',
-										'phinomath-financial-calculators'
-									),
+									__( 'Step', 'phinomath' ),
 									field
 								) }
 							</PanelBody>
@@ -185,23 +165,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<Placeholder
 						icon="calculator"
-						label={ __(
-							'Phinomath Calculator',
-							'phinomath-financial-calculators'
-						) }
+						label={ __( 'Phinomath Calculator', 'phinomath' ) }
 						instructions={
 							type
 								? sprintf(
 										/* translators: %s: calculator type. */
 										__(
 											'The "%s" calculator is not available. Choose another one.',
-											'phinomath-financial-calculators'
+											'phinomath'
 										),
 										type
 									)
 								: __(
 										'Choose which calculator to show.',
-										'phinomath-financial-calculators'
+										'phinomath'
 									)
 						}
 					>

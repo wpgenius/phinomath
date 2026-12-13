@@ -10,7 +10,7 @@ parameters:
 	level: 5
 	phpVersion: 70400
 	paths:
-		- phinomath-financial-calculators.php
+		- phinomath.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

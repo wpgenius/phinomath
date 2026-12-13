@@ -1,5 +1,5 @@
 {
-	"name": "phinomath-financial-calculators",
+	"name": "phinomath",
 	"version": "1.0.0",
 	"private": true,
 	"description": "Phinomath – Financial Calculators: SIP, lump sum, SWP, goal and EMI calculators with live results and charts.",

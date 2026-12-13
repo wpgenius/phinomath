@@ -6,6 +6,6 @@
  */
 
 define( 'PHINOMATH_VERSION', '0.0.0' );
-define( 'PHINOMATH_FILE', __DIR__ . '/../../phinomath-financial-calculators.php' );
+define( 'PHINOMATH_FILE', __DIR__ . '/../../phinomath.php' );
 define( 'PHINOMATH_DIR_PATH', __DIR__ . '/../../' );
-define( 'PHINOMATH_DIR_URL', 'https://example.test/wp-content/plugins/phinomath-financial-calculators/' );
+define( 'PHINOMATH_DIR_URL', 'https://example.test/wp-content/plugins/phinomath/' );

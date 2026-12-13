@@ -40,7 +40,7 @@ return array(
 		),
 		array_map(
 			static function ( $type ) {
-				return '[calculator type="' . $type . '"]';
+				return '[phinomath_calculator type="' . $type . '"]';
 			},
 			$phinomath_types
 		)

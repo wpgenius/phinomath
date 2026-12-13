@@ -22,7 +22,7 @@ trait RunsUninstall {
 			return;
 		}
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'phinomath-financial-calculators/phinomath-financial-calculators.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'phinomath/phinomath.php' );
 		}
 		require dirname( __DIR__, 2 ) . '/uninstall.php';
 	}

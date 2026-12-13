@@ -12,8 +12,8 @@
  *
  *     array(
  *         'order'       => 10, // Position in lists (pickers, settings); lower first.
- *         'title'       => __( 'SIP calculator', 'phinomath-financial-calculators' ),
- *         'description' => __( 'What a monthly investment grows to.', 'phinomath-financial-calculators' ),
+ *         'title'       => __( 'SIP calculator', 'phinomath' ),
+ *         'description' => __( 'What a monthly investment grows to.', 'phinomath' ),
  *         'fields'      => array(
  *             // Keys are the library's input names.
  *             'monthlyAmount' => array( 'label' => …, 'unit' => 'money', 'default' => 25000, 'min' => 500, 'max' => 1000000, 'step' => 500 ),
@@ -22,17 +22,17 @@
  *             'total' => array( 'label' => …, 'words' => true, 'highlight' => true ),
  *         ),
  *         'chart'       => array(
- *             'label'  => __( 'Growth of the investment by year', 'phinomath-financial-calculators' ),
- *             'series' => array( 'invested' => __( 'Amount invested', 'phinomath-financial-calculators' ) ),
+ *             'label'  => __( 'Growth of the investment by year', 'phinomath' ),
+ *             'series' => array( 'invested' => __( 'Amount invested', 'phinomath' ) ),
  *         ),
  *         // Optional: a table that differs from the chart (e.g. a repayment
  *         // schedule). Without it, the table shows the chart's values.
  *         'table'       => array(
- *             'label'   => __( 'Yearly repayment schedule', 'phinomath-financial-calculators' ),
- *             'columns' => array( 'balance' => __( 'Balance', 'phinomath-financial-calculators' ) ),
+ *             'label'   => __( 'Yearly repayment schedule', 'phinomath' ),
+ *             'columns' => array( 'balance' => __( 'Balance', 'phinomath' ) ),
  *         ),
  *         // Optional texts the script shows, e.g. warnings with {placeholders}.
- *         'messages'    => array( 'depleted' => __( 'The money runs out in year {year}.', 'phinomath-financial-calculators' ) ),
+ *         'messages'    => array( 'depleted' => __( 'The money runs out in year {year}.', 'phinomath' ) ),
  *     )
  *
  * Units: money, percent, years, months, number.
