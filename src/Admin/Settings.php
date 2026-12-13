@@ -118,9 +118,9 @@ class Settings extends Api {
 			$sections[ 'calculator_' . $type ] = array(
 				'title'       => $definition['title'],
 				'description' => sprintf(
-					/* translators: %s: shortcode, e.g. [phinomath_calculator type="sip"]. */
+					/* translators: %s: shortcode, e.g. [phinomath type="sip"]. */
 					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'phinomath' ),
-					'[phinomath_calculator type="' . $type . '"]'
+					'[phinomath type="' . $type . '"]'
 				),
 				'fields'      => array(
 					'limits_' . $type => array(

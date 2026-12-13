@@ -124,7 +124,7 @@ msgstr ""
 msgid "Results are estimates based on the values you enter. They are not financial advice."
 msgstr ""
 
-#. translators: %s: shortcode, e.g. [phinomath_calculator type="sip"].
+#. translators: %s: shortcode, e.g. [phinomath type="sip"].
 #: src/Admin/Settings.php:122
 #, php-format
 msgid "Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them."
@@ -688,7 +688,7 @@ msgstr ""
 #. translators: %s: list of calculator types, e.g. "sip, lumpsum, emi".
 #: src/Shortcode.php:110
 #, php-format
-msgid "Phinomath: add a calculator type, e.g. [phinomath_calculator type=\"sip\"]. Types: %s."
+msgid "Phinomath: add a calculator type, e.g. [phinomath type=\"sip\"]. Types: %s."
 msgstr ""
 
 #. translators: 1: the type that was asked for, 2: list of calculator types.
