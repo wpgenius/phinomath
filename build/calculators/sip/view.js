@@ -1,1 +1,1 @@
-window.kalcy.register("sip",(e,t,s)=>s.mount(e,t,{calculate:(e,t)=>t.sip(e),results:e=>({invested:e.invested,returns:e.returns,total:e.total}),chart:e=>({type:"line",points:e.series,series:["invested","total"]})}));
+window.phinomath.register("sip",(t,e,s)=>s.mount(t,e,{calculate:(t,e)=>e.sip(t),results:t=>({invested:t.invested,returns:t.returns,total:t.total}),chart:t=>({type:"line",points:t.series,series:["invested","total"]})}));

@@ -1,5 +1,5 @@
 /**
- * Kalcy Calculator block. One block with a calculator picker; each
+ * Phinomath Calculator block. One block with a calculator picker; each
  * calculator is also offered as its own variation (registered in PHP from the
  * calculator definitions), so it can be found by name in the inserter.
  */

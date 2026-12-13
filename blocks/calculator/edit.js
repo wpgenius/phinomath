@@ -1,5 +1,5 @@
 /**
- * Editor for the Kalcy Calculator block: a calculator picker, per-field
+ * Editor for the Phinomath Calculator block: a calculator picker, per-field
  * starting values and limits in the sidebar, and a live preview rendered by
  * the server (the same markup as the front end).
  */
@@ -20,7 +20,7 @@ import { fieldsFor, setFieldValue } from './fields';
  *
  * @return {Object} Type → { title, description, fields }.
  */
-const calculators = () => window.kalcyBlock?.calculators || {};
+const calculators = () => window.phinomathBlock?.calculators || {};
 
 /**
  * Start the calculators inside the preview each time the server sends new
@@ -37,7 +37,7 @@ function useStartPreview( ref, type ) {
 			return undefined;
 		}
 		const start = () =>
-			node.ownerDocument?.defaultView?.kalcy?.init?.( node );
+			node.ownerDocument?.defaultView?.phinomath?.init?.( node );
 		const observer = new node.ownerDocument.defaultView.MutationObserver(
 			start
 		);
@@ -57,7 +57,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	const definition = all[ type ];
 	const options = [
 		{
-			label: __( 'Choose a calculator', 'kalcy-financial-calculators' ),
+			label: __(
+				'Choose a calculator',
+				'phinomath-financial-calculators'
+			),
 			value: '',
 		},
 		...Object.entries( all ).map( ( [ value, calc ] ) => ( {
@@ -74,7 +77,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const picker = (
 		<SelectControl
-			label={ __( 'Calculator', 'kalcy-financial-calculators' ) }
+			label={ __( 'Calculator', 'phinomath-financial-calculators' ) }
 			value={ type }
 			options={ options }
 			onChange={ chooseType }
@@ -104,7 +107,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Calculator', 'kalcy-financial-calculators' ) }
+					title={ __(
+						'Calculator',
+						'phinomath-financial-calculators'
+					) }
 				>
 					{ picker }
 					{ definition?.description && (
@@ -124,7 +130,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<p className="description">
 									{ __(
 										'Leave a box empty to use the calculator’s own value.',
-										'kalcy-financial-calculators'
+										'phinomath-financial-calculators'
 									) }
 								</p>
 								{ numberInput(
@@ -132,7 +138,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									'default',
 									__(
 										'Starting value',
-										'kalcy-financial-calculators'
+										'phinomath-financial-calculators'
 									),
 									field
 								) }
@@ -141,7 +147,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									'min',
 									__(
 										'Lowest value',
-										'kalcy-financial-calculators'
+										'phinomath-financial-calculators'
 									),
 									field
 								) }
@@ -150,14 +156,17 @@ export default function Edit( { attributes, setAttributes } ) {
 									'max',
 									__(
 										'Highest value',
-										'kalcy-financial-calculators'
+										'phinomath-financial-calculators'
 									),
 									field
 								) }
 								{ numberInput(
 									key,
 									'step',
-									__( 'Step', 'kalcy-financial-calculators' ),
+									__(
+										'Step',
+										'phinomath-financial-calculators'
+									),
 									field
 								) }
 							</PanelBody>
@@ -168,7 +177,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ definition ? (
 					<div ref={ preview }>
 						<ServerSideRender
-							block="kalcy/calculator"
+							block="phinomath/calculator"
 							attributes={ { type, fields } }
 							skipBlockSupportAttributes
 						/>
@@ -177,8 +186,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Placeholder
 						icon="calculator"
 						label={ __(
-							'Kalcy Calculator',
-							'kalcy-financial-calculators'
+							'Phinomath Calculator',
+							'phinomath-financial-calculators'
 						) }
 						instructions={
 							type
@@ -186,13 +195,13 @@ export default function Edit( { attributes, setAttributes } ) {
 										/* translators: %s: calculator type. */
 										__(
 											'The "%s" calculator is not available. Choose another one.',
-											'kalcy-financial-calculators'
+											'phinomath-financial-calculators'
 										),
 										type
 									)
 								: __(
 										'Choose which calculator to show.',
-										'kalcy-financial-calculators'
+										'phinomath-financial-calculators'
 									)
 						}
 					>

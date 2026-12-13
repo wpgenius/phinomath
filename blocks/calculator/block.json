@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "kalcy/calculator",
-	"title": "Kalcy Calculator",
+	"name": "phinomath/calculator",
+	"title": "Phinomath Calculator",
 	"category": "widgets",
 	"icon": "calculator",
 	"description": "A financial calculator with an animated chart: SIP, lump sum, SWP, goal or EMI.",
 	"keywords": [ "calculator", "sip", "emi", "investment", "loan" ],
-	"textdomain": "kalcy-financial-calculators",
+	"textdomain": "phinomath-financial-calculators",
 	"attributes": {
 		"type": {
 			"type": "string",

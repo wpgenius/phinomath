@@ -1,24 +1,24 @@
 <?php
 /**
- * Front end of the Kalcy Calculator block: the shared renderer inside the
+ * Front end of the Phinomath Calculator block: the shared renderer inside the
  * block wrapper (alignment, margin, extra classes).
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  *
  * @var array<string, mixed> $attributes Block attributes: type, fields.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$kalcy_type = isset( $attributes['type'] ) ? sanitize_key( (string) $attributes['type'] ) : '';
-$kalcy_html = '' === $kalcy_type ? '' : WPGenius\Kalcy\Calculator\Renderer::render(
-	$kalcy_type,
+$phinomath_type = isset( $attributes['type'] ) ? sanitize_key( (string) $attributes['type'] ) : '';
+$phinomath_html = '' === $phinomath_type ? '' : WPGenius\Phinomath\Calculator\Renderer::render(
+	$phinomath_type,
 	array( 'fields' => isset( $attributes['fields'] ) && is_array( $attributes['fields'] ) ? $attributes['fields'] : array() )
 );
 
-if ( '' !== $kalcy_html ) {
+if ( '' !== $phinomath_html ) {
 	echo wp_kses(
-		'<div ' . get_block_wrapper_attributes() . '>' . $kalcy_html . '</div>',
-		WPGenius\Kalcy\Calculator\Renderer::allowed_html()
+		'<div ' . get_block_wrapper_attributes() . '>' . $phinomath_html . '</div>',
+		WPGenius\Phinomath\Calculator\Renderer::allowed_html()
 	);
 }

@@ -2,17 +2,17 @@
 /**
  * Every file in src/ must declare the class its path promises.
  *
- * The autoloader (src/autoload.php) turns WPGenius\Kalcy\Admin\Settings into
+ * The autoloader (src/autoload.php) turns WPGenius\Phinomath\Admin\Settings into
  * src/Admin/Settings.php. macOS and Windows ignore the case of file names, Linux
  * servers do not: "settings.php" works on your laptop and fails on the live
  * site. This test catches that, and typos in a namespace, on every system.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Unit;
+namespace WPGenius\Phinomath\Tests\Unit;
 
-use WPGenius\Kalcy\Tests\TestCase;
+use WPGenius\Phinomath\Tests\TestCase;
 
 /**
  * Autoloader and file naming.
@@ -38,7 +38,7 @@ class AutoloadTest extends TestCase {
 			if ( false !== strpos( $relative, '/' ) && ctype_lower( $relative[0] ) ) {
 				continue;
 			}
-			$class              = 'WPGenius\\Kalcy\\' . str_replace( '/', '\\', substr( $relative, 0, -4 ) );
+			$class              = 'WPGenius\\Phinomath\\' . str_replace( '/', '\\', substr( $relative, 0, -4 ) );
 			$cases[ $relative ] = array( $class, $file->getPathname() );
 		}
 		return $cases;

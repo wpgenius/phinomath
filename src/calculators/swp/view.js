@@ -22,7 +22,7 @@ export function depletedMessage( depletedMonth, template ) {
 		.replace( '{month}', String( month ) );
 }
 
-window.kalcy.register( 'swp', ( element, settings, runtime ) =>
+window.phinomath.register( 'swp', ( element, settings, runtime ) =>
 	runtime.mount( element, settings, {
 		calculate: ( values, calc ) => calc.swp( values ),
 		results: ( result ) => ( {

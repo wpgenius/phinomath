@@ -1,14 +1,14 @@
 <?php
 /**
- * The Kalcy Calculator block in a real WordPress.
+ * The Phinomath Calculator block in a real WordPress.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Integration;
+namespace WPGenius\Phinomath\Tests\Integration;
 
-use WPGenius\Kalcy\Assets;
-use WPGenius\Kalcy\Blocks\Blocks;
+use WPGenius\Phinomath\Assets;
+use WPGenius\Phinomath\Blocks\Blocks;
 
 /**
  * Block.
@@ -31,15 +31,15 @@ class BlockTest extends \WP_UnitTestCase {
 	}
 
 	public function test_block_renders_the_calculator_with_its_settings() {
-		$html = do_blocks( '<!-- wp:kalcy/calculator {"type":"emi","fields":{"years":{"default":15}}} /-->' );
+		$html = do_blocks( '<!-- wp:phinomath/calculator {"type":"emi","fields":{"years":{"default":15}}} /-->' );
 
-		$this->assertStringContainsString( 'wp-block-kalcy-calculator', $html );
-		$this->assertStringContainsString( 'data-kalcy-type="emi"', $html );
+		$this->assertStringContainsString( 'wp-block-phinomath-calculator', $html );
+		$this->assertStringContainsString( 'data-phinomath-type="emi"', $html );
 		$this->assertStringContainsString( 'value="15"', $html );
 	}
 
 	public function test_block_without_a_type_renders_nothing() {
-		$this->assertSame( '', trim( do_blocks( '<!-- wp:kalcy/calculator /-->' ) ) );
+		$this->assertSame( '', trim( do_blocks( '<!-- wp:phinomath/calculator /-->' ) ) );
 	}
 
 	public function test_editor_gets_each_calculator_with_its_fields() {
@@ -49,10 +49,10 @@ class BlockTest extends \WP_UnitTestCase {
 		$this->assertArrayHasKey( 'label', $calculators['emi']['fields']['principal'] );
 	}
 
-	public function test_editor_script_loads_kalcy_translations() {
+	public function test_editor_script_loads_phinomath_translations() {
 		$block  = \WP_Block_Type_Registry::get_instance()->get_registered( Blocks::CALCULATOR );
 		$handle = $block->editor_script_handles[0];
 
-		$this->assertSame( 'kalcy-financial-calculators', wp_scripts()->registered[ $handle ]->textdomain );
+		$this->assertSame( 'phinomath-financial-calculators', wp_scripts()->registered[ $handle ]->textdomain );
 	}
 }

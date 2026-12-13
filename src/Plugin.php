@@ -4,10 +4,10 @@
  *
  * To add a part, create its class in src/ and add it to the list below.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy;
+namespace WPGenius\Phinomath;
 
 defined( 'ABSPATH' ) || exit;
 

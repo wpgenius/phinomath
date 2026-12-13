@@ -2,14 +2,14 @@
 /**
  * Every built-in calculator definition is valid.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Unit;
+namespace WPGenius\Phinomath\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use WPGenius\Kalcy\Calculator\Registry;
-use WPGenius\Kalcy\Tests\TestCase;
+use WPGenius\Phinomath\Calculator\Registry;
+use WPGenius\Phinomath\Tests\TestCase;
 
 /**
  * Definition tests.

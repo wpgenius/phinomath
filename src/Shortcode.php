@@ -1,9 +1,9 @@
 <?php
 /**
- * The [kalcy] shortcode.
+ * The [calculator] shortcode.
  *
- *     [kalcy type="sip"]
- *     [kalcy type="emi" principal="2500000" years="15" years_max="25"]
+ *     [calculator type="sip"]
+ *     [calculator type="emi" principal="2500000" years="15" years_max="25"]
  *
  * type: sip, lumpsum, swp, goal or emi.
  * Any field of that calculator can be set: `<field>` for its starting value,
@@ -12,13 +12,13 @@
  * monthlyamount="10000" for the SIP's monthly investment. Values are
  * validated and clamped by the renderer; anything else is ignored.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy;
+namespace WPGenius\Phinomath;
 
-use WPGenius\Kalcy\Calculator\Registry;
-use WPGenius\Kalcy\Calculator\Renderer;
+use WPGenius\Phinomath\Calculator\Registry;
+use WPGenius\Phinomath\Calculator\Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ class Shortcode extends Api {
 	/**
 	 * Shortcode tag.
 	 */
-	const TAG = 'kalcy';
+	const TAG = 'calculator';
 
 	/**
 	 * Register the shortcode.
@@ -40,7 +40,7 @@ class Shortcode extends Api {
 	}
 
 	/**
-	 * Register [kalcy].
+	 * Register [calculator].
 	 *
 	 * @return void
 	 */
@@ -107,10 +107,10 @@ class Shortcode extends Api {
 		$types = implode( ', ', array_keys( Registry::all() ) );
 		$text  = '' === $type
 			/* translators: %s: list of calculator types, e.g. "sip, lumpsum, emi". */
-			? sprintf( __( 'Kalcy: add a calculator type, e.g. [kalcy type="sip"]. Types: %s.', 'kalcy-financial-calculators' ), $types )
+			? sprintf( __( 'Phinomath: add a calculator type, e.g. [calculator type="sip"]. Types: %s.', 'phinomath-financial-calculators' ), $types )
 			/* translators: 1: the type that was asked for, 2: list of calculator types. */
-			: sprintf( __( 'Kalcy: there is no "%1$s" calculator. Types: %2$s.', 'kalcy-financial-calculators' ), $type, $types );
+			: sprintf( __( 'Phinomath: there is no "%1$s" calculator. Types: %2$s.', 'phinomath-financial-calculators' ), $type, $types );
 
-		return '<p class="kalcy-notice">' . esc_html( $text ) . '</p>';
+		return '<p class="phinomath-notice">' . esc_html( $text ) . '</p>';
 	}
 }

@@ -1,21 +1,21 @@
 /* wp-admin: the settings page. */
-.kalcy-settings .form-table td fieldset label {
+.phinomath-settings .form-table td fieldset label {
 	margin-bottom: 0.25em;
 }
 
-.kalcy-limits {
+.phinomath-limits {
 	max-width: 760px;
 }
 
-.kalcy-limits th[scope="row"] {
+.phinomath-limits th[scope="row"] {
 	width: 30%;
 }
 
-.kalcy-limits input.small-text {
+.phinomath-limits input.small-text {
 	width: 8em;
 }
 
-.kalcy-limits th,
-.kalcy-limits td {
+.phinomath-limits th,
+.phinomath-limits td {
 	padding: 0.5em 0.75em;
 }

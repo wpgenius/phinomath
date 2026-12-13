@@ -20,7 +20,7 @@ export function scheduleRows( schedule ) {
 	} ) );
 }
 
-window.kalcy.register( 'emi', ( element, settings, runtime ) =>
+window.phinomath.register( 'emi', ( element, settings, runtime ) =>
 	runtime.mount( element, settings, {
 		calculate: ( values, calc ) => calc.emi( values ),
 		results: ( result ) => ( {

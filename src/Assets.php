@@ -2,18 +2,18 @@
 /**
  * Registers the built scripts and styles.
  *
- * - kalcy-runtime: shared runtime (Chart.js and the calculator registry),
+ * - phinomath-runtime: shared runtime (Chart.js and the calculator registry),
  *   from build/runtime/index.js.
- * - kalcy-<type>:  one per calculator, from build/calculators/<type>/view.js
- *   (+ its CSS), depending on kalcy-runtime.
+ * - phinomath-<type>:  one per calculator, from build/calculators/<type>/view.js
+ *   (+ its CSS), depending on phinomath-runtime.
  *
  * Nothing is enqueued here: a calculator's render function calls
  * Assets::enqueue( $type ), so a page loads only the calculators it shows.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy;
+namespace WPGenius\Phinomath;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ class Assets extends Api {
 	/**
 	 * Handle of the shared runtime.
 	 */
-	const RUNTIME = 'kalcy-runtime';
+	const RUNTIME = 'phinomath-runtime';
 
 	/**
 	 * Register on init, so blocks, shortcodes and widgets can use the handles.
@@ -76,7 +76,7 @@ class Assets extends Api {
 	 * @return string
 	 */
 	public static function handle( $type ) {
-		return 'kalcy-' . sanitize_key( $type );
+		return 'phinomath-' . sanitize_key( $type );
 	}
 
 	/**
@@ -85,7 +85,7 @@ class Assets extends Api {
 	 * @return string[]
 	 */
 	public static function calculator_types() {
-		$files = glob( KALCY_DIR_PATH . 'build/calculators/*/view.asset.php' );
+		$files = glob( PHINOMATH_DIR_PATH . 'build/calculators/*/view.asset.php' );
 		$types = array();
 		foreach ( $files ? $files : array() as $file ) {
 			$type = sanitize_key( basename( dirname( $file ) ) );
@@ -105,14 +105,14 @@ class Assets extends Api {
 	 * @return void
 	 */
 	private static function register_entry( $handle, $entry, array $deps = array() ) {
-		$asset_file = KALCY_DIR_PATH . 'build/' . $entry . '.asset.php';
+		$asset_file = PHINOMATH_DIR_PATH . 'build/' . $entry . '.asset.php';
 		if ( ! is_readable( $asset_file ) ) {
 			return;
 		}
 
 		$asset   = require $asset_file;
 		$deps    = array_merge( isset( $asset['dependencies'] ) ? (array) $asset['dependencies'] : array(), $deps );
-		$version = KALCY_VERSION . ( isset( $asset['version'] ) ? '-' . substr( (string) $asset['version'], 0, 8 ) : '' );
+		$version = PHINOMATH_VERSION . ( isset( $asset['version'] ) ? '-' . substr( (string) $asset['version'], 0, 8 ) : '' );
 
 		wp_register_script(
 			$handle,
@@ -144,7 +144,7 @@ class Assets extends Api {
 		$dir  = dirname( $entry );
 		$name = basename( $entry );
 		foreach ( array( $dir . '/style-' . $name . '.css', $entry . '.css' ) as $file ) {
-			if ( is_readable( KALCY_DIR_PATH . 'build/' . $file ) ) {
+			if ( is_readable( PHINOMATH_DIR_PATH . 'build/' . $file ) ) {
 				return $file;
 			}
 		}

@@ -4,10 +4,10 @@
  *
  * Other classes extend Api, so inside them you can write self::get_setting( 'key' ).
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy;
+namespace WPGenius\Phinomath;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Api {
 	/**
 	 * Name of the one option that stores every setting (an array).
 	 */
-	const OPTION = 'kalcy_settings';
+	const OPTION = 'phinomath_settings';
 
 	/*
 	 * ------------------------------------------------------------------
@@ -62,7 +62,7 @@ class Api {
 	 * @return string
 	 */
 	public static function asset_url( $path ) {
-		return KALCY_DIR_URL . ltrim( $path, '/' );
+		return PHINOMATH_DIR_URL . ltrim( $path, '/' );
 	}
 
 	/**
@@ -73,10 +73,10 @@ class Api {
 	 * @return string
 	 */
 	public static function asset_version( $path ) {
-		$file = KALCY_DIR_PATH . ltrim( $path, '/' );
+		$file = PHINOMATH_DIR_PATH . ltrim( $path, '/' );
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_readable( $file ) ) {
 			return (string) filemtime( $file );
 		}
-		return KALCY_VERSION;
+		return PHINOMATH_VERSION;
 	}
 }
