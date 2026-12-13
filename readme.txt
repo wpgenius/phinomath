@@ -4,7 +4,7 @@ Tags: calculator, sip calculator, emi calculator, financial calculator, investme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -102,6 +102,11 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 5. Settings: currency, number format, colours, disclaimer and each calculator's limits.
 
 == Changelog ==
+
+= 1.1.8 - 2026-12-13 =
+
+* Maintenance: Rename the plugin to Phinomath – Financial Calculators
+* Maintenance: Tested up to WordPress 7.2
 
 = 1.1.7 - 2026-12-06 =
 
