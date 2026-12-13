@@ -5,18 +5,18 @@
  * Field keys are the inputs of the library's lumpsum() function. Returns
  * compound once a year.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
 defined( 'ABSPATH' ) || exit;
 
 return array(
 	'order'       => 20,
-	'title'       => __( 'Lump-sum calculator', 'kalcy-financial-calculators' ),
-	'description' => __( 'What a one-time investment grows to.', 'kalcy-financial-calculators' ),
+	'title'       => __( 'Lump-sum calculator', 'phinomath-financial-calculators' ),
+	'description' => __( 'What a one-time investment grows to.', 'phinomath-financial-calculators' ),
 	'fields'      => array(
 		'amount'     => array(
-			'label'   => __( 'Investment amount', 'kalcy-financial-calculators' ),
+			'label'   => __( 'Investment amount', 'phinomath-financial-calculators' ),
 			'unit'    => 'money',
 			'default' => 100000,
 			'min'     => 1000,
@@ -24,7 +24,7 @@ return array(
 			'step'    => 1000,
 		),
 		'annualRate' => array(
-			'label'   => __( 'Expected return rate (per year)', 'kalcy-financial-calculators' ),
+			'label'   => __( 'Expected return rate (per year)', 'phinomath-financial-calculators' ),
 			'unit'    => 'percent',
 			'default' => 12,
 			'min'     => 1,
@@ -32,7 +32,7 @@ return array(
 			'step'    => 0.1,
 		),
 		'years'      => array(
-			'label'   => __( 'Time period', 'kalcy-financial-calculators' ),
+			'label'   => __( 'Time period', 'phinomath-financial-calculators' ),
 			'unit'    => 'years',
 			'default' => 10,
 			'min'     => 1,
@@ -42,24 +42,24 @@ return array(
 	),
 	'results'     => array(
 		'invested' => array(
-			'label' => __( 'Amount invested', 'kalcy-financial-calculators' ),
+			'label' => __( 'Amount invested', 'phinomath-financial-calculators' ),
 			'words' => true,
 		),
 		'returns'  => array(
-			'label' => __( 'Estimated returns', 'kalcy-financial-calculators' ),
+			'label' => __( 'Estimated returns', 'phinomath-financial-calculators' ),
 			'words' => true,
 		),
 		'total'    => array(
-			'label'     => __( 'Total value', 'kalcy-financial-calculators' ),
+			'label'     => __( 'Total value', 'phinomath-financial-calculators' ),
 			'words'     => true,
 			'highlight' => true,
 		),
 	),
 	'chart'       => array(
-		'label'  => __( 'Amount invested and total value by year', 'kalcy-financial-calculators' ),
+		'label'  => __( 'Amount invested and total value by year', 'phinomath-financial-calculators' ),
 		'series' => array(
-			'invested' => __( 'Amount invested', 'kalcy-financial-calculators' ),
-			'total'    => __( 'Total value', 'kalcy-financial-calculators' ),
+			'invested' => __( 'Amount invested', 'phinomath-financial-calculators' ),
+			'total'    => __( 'Total value', 'phinomath-financial-calculators' ),
 		),
 	),
 );

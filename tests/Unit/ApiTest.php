@@ -2,14 +2,14 @@
 /**
  * Tests for the shared helpers in src/Api.php.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Unit;
+namespace WPGenius\Phinomath\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use WPGenius\Kalcy\Api;
-use WPGenius\Kalcy\Tests\TestCase;
+use WPGenius\Phinomath\Api;
+use WPGenius\Phinomath\Tests\TestCase;
 
 /**
  * Api tests.

@@ -1,4 +1,4 @@
-Third-party code bundled with Kalcy
+Third-party code bundled with Phinomath
 ======================================
 
 build/runtime/index.js bundles the libraries below. Their minified copies

@@ -14,13 +14,13 @@
  * url, color, time, password, and limits (a calculator's starting values and
  * limits: 'calculator' => type).
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Admin;
+namespace WPGenius\Phinomath\Admin;
 
-use WPGenius\Kalcy\Api;
-use WPGenius\Kalcy\Calculator\Registry;
+use WPGenius\Phinomath\Api;
+use WPGenius\Phinomath\Calculator\Registry;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ class Settings extends Api {
 	/**
 	 * Page slug (Settings → <plugin name>) and settings group.
 	 */
-	const PAGE = 'kalcy_settings';
+	const PAGE = 'phinomath_settings';
 
 	/**
 	 * Register the page and its settings.
@@ -50,65 +50,65 @@ class Settings extends Api {
 	public static function fields() {
 		$sections = array(
 			'numbers'    => array(
-				'title'       => __( 'Numbers and currency', 'kalcy-financial-calculators' ),
-				'description' => __( 'How amounts are written in every calculator.', 'kalcy-financial-calculators' ),
+				'title'       => __( 'Numbers and currency', 'phinomath-financial-calculators' ),
+				'description' => __( 'How amounts are written in every calculator.', 'phinomath-financial-calculators' ),
 				'fields'      => array(
 					'currency_symbol'   => array(
 						'type'    => 'text',
-						'label'   => __( 'Currency symbol', 'kalcy-financial-calculators' ),
+						'label'   => __( 'Currency symbol', 'phinomath-financial-calculators' ),
 						'default' => '₹',
 					),
 					'currency_position' => array(
 						'type'    => 'select',
-						'label'   => __( 'Symbol position', 'kalcy-financial-calculators' ),
+						'label'   => __( 'Symbol position', 'phinomath-financial-calculators' ),
 						'default' => 'before',
 						'options' => array(
-							'before' => __( 'Before the amount (₹1,500)', 'kalcy-financial-calculators' ),
-							'after'  => __( 'After the amount (1,500 €)', 'kalcy-financial-calculators' ),
+							'before' => __( 'Before the amount (₹1,500)', 'phinomath-financial-calculators' ),
+							'after'  => __( 'After the amount (1,500 €)', 'phinomath-financial-calculators' ),
 						),
 					),
 					'number_system'     => array(
 						'type'    => 'select',
-						'label'   => __( 'Digit grouping', 'kalcy-financial-calculators' ),
+						'label'   => __( 'Digit grouping', 'phinomath-financial-calculators' ),
 						'default' => 'indian',
 						'options' => array(
-							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'kalcy-financial-calculators' ),
-							'international' => __( 'International: 1,234,567 (million, billion)', 'kalcy-financial-calculators' ),
+							'indian'        => __( 'Indian: 12,34,567 (lakh, crore)', 'phinomath-financial-calculators' ),
+							'international' => __( 'International: 1,234,567 (million, billion)', 'phinomath-financial-calculators' ),
 						),
 					),
 					'amount_in_words'   => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Amounts in words', 'kalcy-financial-calculators' ),
-						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'kalcy-financial-calculators' ),
+						'label'       => __( 'Amounts in words', 'phinomath-financial-calculators' ),
+						'description' => __( 'Show results in words too, e.g. "Two Lakh Fifty Thousand" or "Two Hundred and Fifty Thousand".', 'phinomath-financial-calculators' ),
 						'default'     => 1,
 					),
 				),
 			),
 			'look'       => array(
-				'title'  => __( 'Colours', 'kalcy-financial-calculators' ),
+				'title'  => __( 'Colours', 'phinomath-financial-calculators' ),
 				'fields' => array(
 					'accent_color'   => array(
 						'type'        => 'color',
-						'label'       => __( 'Main colour', 'kalcy-financial-calculators' ),
-						'description' => __( 'Highlighted result, sliders and the first chart series.', 'kalcy-financial-calculators' ),
+						'label'       => __( 'Main colour', 'phinomath-financial-calculators' ),
+						'description' => __( 'Highlighted result, sliders and the first chart series.', 'phinomath-financial-calculators' ),
 						'default'     => '#2271b1',
 					),
 					'accent_color_2' => array(
 						'type'        => 'color',
-						'label'       => __( 'Second colour', 'kalcy-financial-calculators' ),
-						'description' => __( 'The second chart series.', 'kalcy-financial-calculators' ),
+						'label'       => __( 'Second colour', 'phinomath-financial-calculators' ),
+						'description' => __( 'The second chart series.', 'phinomath-financial-calculators' ),
 						'default'     => '#b3501d',
 					),
 				),
 			),
 			'disclaimer' => array(
-				'title'  => __( 'Disclaimer', 'kalcy-financial-calculators' ),
+				'title'  => __( 'Disclaimer', 'phinomath-financial-calculators' ),
 				'fields' => array(
 					'disclaimer' => array(
 						'type'        => 'textarea',
-						'label'       => __( 'Text under every calculator', 'kalcy-financial-calculators' ),
-						'description' => __( 'Leave empty to show no disclaimer.', 'kalcy-financial-calculators' ),
-						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'kalcy-financial-calculators' ),
+						'label'       => __( 'Text under every calculator', 'phinomath-financial-calculators' ),
+						'description' => __( 'Leave empty to show no disclaimer.', 'phinomath-financial-calculators' ),
+						'default'     => __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath-financial-calculators' ),
 					),
 				),
 			),
@@ -118,14 +118,14 @@ class Settings extends Api {
 			$sections[ 'calculator_' . $type ] = array(
 				'title'       => $definition['title'],
 				'description' => sprintf(
-					/* translators: %s: shortcode, e.g. [kalcy type="sip"]. */
-					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'kalcy-financial-calculators' ),
-					'[kalcy type="' . $type . '"]'
+					/* translators: %s: shortcode, e.g. [calculator type="sip"]. */
+					__( 'Starting values and limits for this calculator everywhere (%s and the block). Leave a box empty to keep the built-in value shown in it. A block or shortcode can still change them.', 'phinomath-financial-calculators' ),
+					'[calculator type="' . $type . '"]'
 				),
 				'fields'      => array(
 					'limits_' . $type => array(
 						'type'       => 'limits',
-						'label'      => __( 'Values', 'kalcy-financial-calculators' ),
+						'label'      => __( 'Values', 'phinomath-financial-calculators' ),
 						'calculator' => $type,
 						'default'    => array(),
 					),
@@ -134,12 +134,12 @@ class Settings extends Api {
 		}
 
 		$sections['advanced'] = array(
-			'title'  => __( 'Advanced', 'kalcy-financial-calculators' ),
+			'title'  => __( 'Advanced', 'phinomath-financial-calculators' ),
 			'fields' => array(
 				'delete_data' => array(
 					'type'        => 'checkbox',
-					'label'       => __( 'Delete data on uninstall', 'kalcy-financial-calculators' ),
-					'description' => __( 'When the plugin is deleted, also delete its settings.', 'kalcy-financial-calculators' ),
+					'label'       => __( 'Delete data on uninstall', 'phinomath-financial-calculators' ),
+					'description' => __( 'When the plugin is deleted, also delete its settings.', 'phinomath-financial-calculators' ),
 					'default'     => 0,
 				),
 			),
@@ -150,7 +150,7 @@ class Settings extends Api {
 		 *
 		 * @param array $sections Sections with their fields.
 		 */
-		return apply_filters( 'kalcy_settings_fields', $sections );
+		return apply_filters( 'phinomath_settings_fields', $sections );
 	}
 
 	/**
@@ -189,8 +189,8 @@ class Settings extends Api {
 	 */
 	public function add_page() {
 		add_options_page(
-			__( 'Kalcy', 'kalcy-financial-calculators' ),
-			__( 'Kalcy', 'kalcy-financial-calculators' ),
+			__( 'Phinomath', 'phinomath-financial-calculators' ),
+			__( 'Phinomath', 'phinomath-financial-calculators' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_page' )
@@ -215,7 +215,7 @@ class Settings extends Api {
 
 		foreach ( self::fields() as $section_id => $section ) {
 			add_settings_section(
-				'kalcy_' . $section_id,
+				'phinomath_' . $section_id,
 				$section['title'],
 				static function () use ( $section ) {
 					if ( ! empty( $section['description'] ) ) {
@@ -228,14 +228,14 @@ class Settings extends Api {
 			foreach ( $section['fields'] as $key => $field ) {
 				$field['key'] = $key;
 				add_settings_field(
-					'kalcy_' . $key,
+					'phinomath_' . $key,
 					esc_html( $field['label'] ),
 					array( $this, 'render_field' ),
 					self::PAGE,
-					'kalcy_' . $section_id,
+					'phinomath_' . $section_id,
 					array(
 						'field'     => $field,
-						'label_for' => in_array( $field['type'], array( 'radio', 'editor' ), true ) ? '' : 'kalcy_' . $key,
+						'label_for' => in_array( $field['type'], array( 'radio', 'editor' ), true ) ? '' : 'phinomath_' . $key,
 					)
 				);
 			}
@@ -361,7 +361,7 @@ class Settings extends Api {
 			return;
 		}
 		?>
-		<div class="wrap kalcy-settings">
+		<div class="wrap phinomath-settings">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			<form method="post" action="options.php">
 				<?php
@@ -383,7 +383,7 @@ class Settings extends Api {
 	public function render_field( $args ) {
 		$field = $args['field'];
 		$key   = $field['key'];
-		$id    = 'kalcy_' . $key;
+		$id    = 'phinomath_' . $key;
 		$name  = self::OPTION . '[' . $key . ']';
 		$value = self::get_setting( $key );
 		$ph    = isset( $field['placeholder'] ) ? $field['placeholder'] : '';
@@ -463,7 +463,7 @@ class Settings extends Api {
 
 			case 'color':
 				printf(
-					'<input type="text" id="%s" name="%s" value="%s" class="kalcy-color-field" data-default-color="%s">',
+					'<input type="text" id="%s" name="%s" value="%s" class="phinomath-color-field" data-default-color="%s">',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
@@ -488,7 +488,7 @@ class Settings extends Api {
 		}
 
 		if ( ! empty( $field['vars'] ) ) {
-			echo '<p class="description">' . esc_html__( 'You can use:', 'kalcy-financial-calculators' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
+			echo '<p class="description">' . esc_html__( 'You can use:', 'phinomath-financial-calculators' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
 		}
 	}
 
@@ -508,13 +508,13 @@ class Settings extends Api {
 			return;
 		}
 		$columns = array(
-			'default' => __( 'Starting value', 'kalcy-financial-calculators' ),
-			'min'     => __( 'Lowest', 'kalcy-financial-calculators' ),
-			'max'     => __( 'Highest', 'kalcy-financial-calculators' ),
-			'step'    => __( 'Step', 'kalcy-financial-calculators' ),
+			'default' => __( 'Starting value', 'phinomath-financial-calculators' ),
+			'min'     => __( 'Lowest', 'phinomath-financial-calculators' ),
+			'max'     => __( 'Highest', 'phinomath-financial-calculators' ),
+			'step'    => __( 'Step', 'phinomath-financial-calculators' ),
 		);
 
-		printf( '<table class="kalcy-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'kalcy-financial-calculators' ) );
+		printf( '<table class="phinomath-limits widefat striped" id="%s"><thead><tr><th scope="col">%s</th>', esc_attr( $id ), esc_html__( 'Field', 'phinomath-financial-calculators' ) );
 		foreach ( $columns as $label ) {
 			echo '<th scope="col">' . esc_html( $label ) . '</th>';
 		}
@@ -530,7 +530,7 @@ class Settings extends Api {
 					esc_attr( $saved ),
 					esc_attr( (string) ( 0 + $def[ $prop ] ) ),
 					/* translators: 1: field name, e.g. "Monthly investment"; 2: column, e.g. "Lowest". */
-					esc_attr( sprintf( __( '%1$s: %2$s', 'kalcy-financial-calculators' ), $def['label'], $label ) )
+					esc_attr( sprintf( __( '%1$s: %2$s', 'phinomath-financial-calculators' ), $def['label'], $label ) )
 				);
 			}
 			echo '</tr>';

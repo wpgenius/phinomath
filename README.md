@@ -1,26 +1,26 @@
-# Kalcy – Financial Calculators
+# Phinomath – Financial Calculators
 
-[![Latest release](https://img.shields.io/github/v/release/wpgenius/kalcy-financial-calculators)](https://github.com/wpgenius/kalcy-financial-calculators/releases/latest)
-[![CI](https://github.com/wpgenius/kalcy-financial-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/kalcy-financial-calculators/actions/workflows/ci.yml)
-[![Release](https://github.com/wpgenius/kalcy-financial-calculators/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/kalcy-financial-calculators/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/wpgenius/phinomath-financial-calculators)](https://github.com/wpgenius/phinomath-financial-calculators/releases/latest)
+[![CI](https://github.com/wpgenius/phinomath-financial-calculators/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/phinomath-financial-calculators/actions/workflows/ci.yml)
+[![Release](https://github.com/wpgenius/phinomath-financial-calculators/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/phinomath-financial-calculators/actions/workflows/release.yml)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-[![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/kalcy-financial-calculators/main/.wordpress-org/blueprints/blueprint.json)
+[![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/phinomath-financial-calculators/main/.wordpress-org/blueprints/blueprint.json)
 
 SIP, lump sum, SWP, goal and EMI calculators with live results and charts. A visitor
 fills in a short form, and the result appears as an animated chart.
 
 **Status:** early development, built from
 [wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate).
-Work is planned in [milestones](https://github.com/wpgenius/kalcy-financial-calculators/milestones): v1.1.0 brings
+Work is planned in [milestones](https://github.com/wpgenius/phinomath-financial-calculators/milestones): v1.1.0 brings
 the calculators as a block and a shortcode. Formulas come from
 [financial-calculators-js](https://github.com/wpgenius/financial-calculators-js).
 
-- Slug and text domain: `kalcy-financial-calculators`
-- PHP namespace: `WPGenius\Kalcy`, prefix `kalcy_`, constants `KALCY_*`
+- Slug and text domain: `phinomath-financial-calculators`
+- PHP namespace: `WPGenius\Phinomath`, prefix `phinomath_`, constants `PHINOMATH_*`
 
 ## Try it in your browser
 
-[Open Kalcy in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/kalcy-financial-calculators/main/.wordpress-org/blueprints/blueprint.json)
+[Open Phinomath in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/phinomath-financial-calculators/main/.wordpress-org/blueprints/blueprint.json)
 
 ## Requirements
 

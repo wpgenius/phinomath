@@ -2,10 +2,10 @@
 /**
  * Constants the plugin defines at runtime, so PHPStan knows their types.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-define( 'KALCY_VERSION', '0.0.0' );
-define( 'KALCY_FILE', __DIR__ . '/../../kalcy-financial-calculators.php' );
-define( 'KALCY_DIR_PATH', __DIR__ . '/../../' );
-define( 'KALCY_DIR_URL', 'https://example.test/wp-content/plugins/kalcy-financial-calculators/' );
+define( 'PHINOMATH_VERSION', '0.0.0' );
+define( 'PHINOMATH_FILE', __DIR__ . '/../../phinomath-financial-calculators.php' );
+define( 'PHINOMATH_DIR_PATH', __DIR__ . '/../../' );
+define( 'PHINOMATH_DIR_URL', 'https://example.test/wp-content/plugins/phinomath-financial-calculators/' );

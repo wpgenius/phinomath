@@ -1,8 +1,8 @@
-=== Kalcy – Financial Calculators ===
+=== Phinomath – Financial Calculators ===
 Contributors: wpgenius, mkrndmane
 Tags: calculator, sip calculator, emi calculator, financial calculator, investment calculator
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.7
 License: GPLv3 or later
@@ -12,7 +12,7 @@ SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add t
 
 == Description ==
 
-Kalcy adds financial calculators to your site. Visitors move a slider or type a value, and the results, amounts in words and chart update at once.
+Phinomath adds financial calculators to your site. Visitors move a slider or type a value, and the results, amounts in words and chart update at once.
 
 = Calculators =
 
@@ -24,18 +24,18 @@ Kalcy adds financial calculators to your site. Visitors move a slider or type a 
 
 = Add a calculator =
 
-* **Block**: add the "Kalcy Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
-* **Shortcode**: `[kalcy type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
+* **Block**: add the "Phinomath Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
+* **Shortcode**: `[calculator type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
 
 Set a field's starting value or limits in the shortcode with the field name, plus `_min`, `_max` or `_step` for its limits:
 
-`[kalcy type="emi" principal="2500000" years="15" years_max="25"]`
+`[calculator type="emi" principal="2500000" years="15" years_max="25"]`
 
 Several calculators can be placed on one page.
 
 = Settings =
 
-Settings → Kalcy:
+Settings → Phinomath:
 
 * Currency symbol and its position, digit grouping (Indian: 12,34,567 or international: 1,234,567) and amounts in words.
 * Main and second colour.
@@ -51,14 +51,14 @@ Settings → Kalcy:
 
 = Privacy =
 
-Kalcy doesn't collect, store or send any visitor data. Calculations run in the visitor's browser, it sets no cookies and it loads nothing from other sites.
+Phinomath doesn't collect, store or send any visitor data. Calculations run in the visitor's browser, it sets no cookies and it loads nothing from other sites.
 
 == Installation ==
 
-1. In Plugins → Add New, search for "Kalcy", or upload the zip.
+1. In Plugins → Add New, search for "Phinomath", or upload the zip.
 2. Activate the plugin.
-3. Add the "Kalcy Calculator" block to a page, or paste a shortcode such as `[kalcy type="sip"]`.
-4. Optionally, set the currency, colours and limits in Settings → Kalcy.
+3. Add the "Phinomath Calculator" block to a page, or paste a shortcode such as `[calculator type="sip"]`.
+4. Optionally, set the currency, colours and limits in Settings → Phinomath.
 
 == Frequently Asked Questions ==
 
@@ -68,17 +68,17 @@ No. The calculators give estimates based on the values entered. They are not fin
 
 = Can I use another currency? =
 
-Yes. Set the currency symbol, its position and the digit grouping in Settings → Kalcy.
+Yes. Set the currency symbol, its position and the digit grouping in Settings → Phinomath.
 
 = Can I change the starting values and limits? =
 
-Yes: for the whole site in Settings → Kalcy, and per calculator in the block sidebar or the shortcode.
+Yes: for the whole site in Settings → Phinomath, and per calculator in the block sidebar or the shortcode.
 
 = How do I translate the calculators? =
 
 All text, including amounts in words and the short units on the chart (K, L, Cr, M), is translatable on translate.wordpress.org or with a plugin such as Loco Translate.
 
-= Which libraries does Kalcy include? =
+= Which libraries does Phinomath include? =
 
 All bundled code is GPL-compatible, loaded from your own site (no CDN), with its readable source in the plugin:
 
@@ -87,7 +87,7 @@ All bundled code is GPL-compatible, loaded from your own site (no CDN), with its
 
 Their licence notices are in `THIRD-PARTY-NOTICES.txt`.
 
-The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/kalcy-financial-calculators).
+The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/phinomath-financial-calculators).
 
 = Is my data deleted when I delete the plugin? =
 
@@ -98,18 +98,18 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 1. The SIP calculator: sliders, results in figures and words, and the growth chart.
 2. The EMI calculator with the principal and interest split and a yearly repayment schedule.
 3. The SWP calculator: balance and withdrawals year by year.
-4. The Kalcy Calculator block and its sidebar in the editor.
+4. The Phinomath Calculator block and its sidebar in the editor.
 5. Settings: currency, number format, colours, disclaimer and each calculator's limits.
 
 == Changelog ==
 
 = 1.1.7 - 2026-12-06 =
 
-* Maintenance: Rename the plugin to Kalcy – Financial Calculators
+* Maintenance: Rename the plugin and its code names
 
 = 1.1.6 - 2026-12-04 =
 
-* Maintenance: Rename the plugin to Kalcy – Financial Calculators
+* Maintenance: Rename the plugin
 
 = 1.1.5 - 2026-12-04 =
 
@@ -144,8 +144,8 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 * Enhancement: SWP (systematic withdrawal) calculator
 * Enhancement: Goal calculator: the monthly investment a goal needs, after inflation
 * Enhancement: EMI calculator with a yearly repayment schedule
-* Enhancement: Shortcode: [kalcy type="…"] with per-field values and limits
-* Enhancement: Kalcy Calculator block, with a variation for each calculator
+* Enhancement: Shortcode: [calculator type="…"] with per-field values and limits
+* Enhancement: Phinomath Calculator block, with a variation for each calculator
 * Enhancement: Several calculators can share one page
 * Enhancement: Settings: currency, digit grouping, colours, disclaimer and limits
 * Enhancement: Accessibility: keyboard, screen readers and WCAG AA colours

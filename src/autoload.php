@@ -3,17 +3,17 @@
  * Class autoloader.
  *
  * Maps a class name to a file in src/, one class per file:
- *   WPGenius\Kalcy\Plugin          → src/Plugin.php
- *   WPGenius\Kalcy\Admin\Settings  → src/Admin/Settings.php
+ *   WPGenius\Phinomath\Plugin          → src/Plugin.php
+ *   WPGenius\Phinomath\Admin\Settings  → src/Admin/Settings.php
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
 defined( 'ABSPATH' ) || exit;
 
 spl_autoload_register(
 	static function ( $class_name ) {
-		$prefix = 'WPGenius\\Kalcy\\';
+		$prefix = 'WPGenius\\Phinomath\\';
 
 		if ( 0 !== strpos( $class_name, $prefix ) ) {
 			return;

@@ -2,13 +2,13 @@
 /**
  * What uninstall.php keeps and deletes.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Integration;
+namespace WPGenius\Phinomath\Tests\Integration;
 
-use WPGenius\Kalcy\Api;
-use WPGenius\Kalcy\Installer;
+use WPGenius\Phinomath\Api;
+use WPGenius\Phinomath\Installer;
 
 /**
  * Uninstall.

@@ -3,5 +3,5 @@
  */
 /* global jQuery */
 jQuery( function ( $ ) {
-	$( '.kalcy-color-field' ).wpColorPicker();
+	$( '.phinomath-color-field' ).wpColorPicker();
 } );

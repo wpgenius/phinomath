@@ -3,7 +3,7 @@
  * screen-reader summary. A calculator script only says how to calculate and
  * what to show:
  *
- *     window.kalcy.register( 'sip', ( element, settings, runtime ) =>
+ *     window.phinomath.register( 'sip', ( element, settings, runtime ) =>
  *         runtime.mount( element, settings, {
  *             calculate: ( values, calc ) => calc.sip( values ),
  *             results: ( result ) => ( { invested: result.invested, total: result.total } ),
@@ -120,7 +120,7 @@ export function createFormat( calc, settings ) {
  * Read a CSS custom property from the calculator (for chart colours).
  *
  * @param {HTMLElement} element  Calculator element.
- * @param {string}      name     Property name, e.g. '--kalcy-accent'.
+ * @param {string}      name     Property name, e.g. '--phinomath-accent'.
  * @param {string}      fallback Used when the property is empty.
  * @return {string} Colour.
  */
@@ -146,9 +146,9 @@ export function yearLabel( point, startYear ) {
 /**
  * Start one calculator instance.
  *
- * @param {HTMLElement} element  The `.kalcy-calculator` element.
+ * @param {HTMLElement} element  The `.phinomath-calculator` element.
  * @param {Object}      settings Settings from its data attribute.
- * @param {Object}      runtime  window.kalcy (Chart, calc).
+ * @param {Object}      runtime  window.phinomath (Chart, calc).
  * @param {Object}      spec     How to calculate and what to show.
  * @return {Object} { update, values, destroy } for tests and page builders.
  */
@@ -159,32 +159,32 @@ export function mount( element, settings, runtime, spec ) {
 	const i18n = settings?.i18n || {};
 	const startYear = new Date().getFullYear();
 
-	const fields = Array.from( element.querySelectorAll( '.kalcy-field' ) ).map(
-		( wrapper ) => {
-			const key = wrapper.dataset.field;
-			const number = wrapper.querySelector( '.kalcy-field__number' );
-			const range = wrapper.querySelector( '.kalcy-field__range' );
-			return {
-				key,
-				wrapper,
-				number,
-				range,
-				limits: limitsFor( settings, key, number ),
-			};
-		}
-	);
+	const fields = Array.from(
+		element.querySelectorAll( '.phinomath-field' )
+	).map( ( wrapper ) => {
+		const key = wrapper.dataset.field;
+		const number = wrapper.querySelector( '.phinomath-field__number' );
+		const range = wrapper.querySelector( '.phinomath-field__range' );
+		return {
+			key,
+			wrapper,
+			number,
+			range,
+			limits: limitsFor( settings, key, number ),
+		};
+	} );
 
-	const message = element.querySelector( '.kalcy-message' );
-	const status = element.querySelector( '[data-kalcy-status]' );
-	const canvas = element.querySelector( '.kalcy-chart canvas' );
-	const table = element.querySelector( '.kalcy-table table' );
+	const message = element.querySelector( '.phinomath-message' );
+	const status = element.querySelector( '[data-phinomath-status]' );
+	const canvas = element.querySelector( '.phinomath-chart canvas' );
+	const table = element.querySelector( '.phinomath-table table' );
 	let chart = null;
 	let frame = 0;
 	let statusTimer = 0;
 
 	// Money limits under the sliders, in the instance's number format.
 	fields.forEach( ( field ) => {
-		if ( ! field.wrapper.classList.contains( 'kalcy-field--money' ) ) {
+		if ( ! field.wrapper.classList.contains( 'phinomath-field--money' ) ) {
 			return;
 		}
 		field.wrapper.querySelectorAll( '[data-limit]' ).forEach( ( span ) => {
@@ -214,7 +214,7 @@ export function mount( element, settings, runtime, spec ) {
 		let summary = '';
 		Object.entries( shown || {} ).forEach( ( [ key, value ] ) => {
 			const row = element.querySelector(
-				`.kalcy-result[data-result="${ key }"]`
+				`.phinomath-result[data-result="${ key }"]`
 			);
 			if ( ! row ) {
 				return;
@@ -226,8 +226,8 @@ export function mount( element, settings, runtime, spec ) {
 			} else if ( kind === 'number' ) {
 				text = format.number( value );
 			}
-			row.querySelector( '.kalcy-result__value' ).textContent = text;
-			const words = row.querySelector( '.kalcy-result__words' );
+			row.querySelector( '.phinomath-result__value' ).textContent = text;
+			const words = row.querySelector( '.phinomath-result__words' );
 			if ( words ) {
 				words.textContent =
 					kind === 'money' && format.enabledWords
@@ -236,7 +236,7 @@ export function mount( element, settings, runtime, spec ) {
 			}
 			if ( row.hasAttribute( 'data-highlight' ) ) {
 				const label = row.querySelector(
-					'.kalcy-result__label'
+					'.phinomath-result__label'
 				).textContent;
 				summary += `${ label }: ${ text }. `;
 			}
@@ -250,8 +250,8 @@ export function mount( element, settings, runtime, spec ) {
 	};
 
 	const datasetsFor = ( config ) => {
-		const accent = cssVar( element, '--kalcy-accent', '#2271b1' );
-		const second = cssVar( element, '--kalcy-accent-2', '#b3501d' );
+		const accent = cssVar( element, '--phinomath-accent', '#2271b1' );
+		const second = cssVar( element, '--phinomath-accent-2', '#b3501d' );
 		const colours = [ accent, second, '#8c8f94', '#00a32a' ];
 		// Each area fills down to the series before it (the first to zero).
 		const fillFor = ( index ) => ( index === 0 ? 'origin' : '-1' );
@@ -281,8 +281,8 @@ export function mount( element, settings, runtime, spec ) {
 			: { duration: 600 };
 		let data;
 		if ( config.type === 'doughnut' ) {
-			const accent = cssVar( element, '--kalcy-accent', '#2271b1' );
-			const second = cssVar( element, '--kalcy-accent-2', '#b3501d' );
+			const accent = cssVar( element, '--phinomath-accent', '#2271b1' );
+			const second = cssVar( element, '--phinomath-accent-2', '#b3501d' );
 			data = {
 				labels: config.series.map(
 					( key ) => settings?.series?.[ key ] || key
@@ -393,10 +393,10 @@ export function mount( element, settings, runtime, spec ) {
 		window.clearTimeout( statusTimer );
 		showMessage( i18n.error || 'Please check the values entered.' );
 		element
-			.querySelectorAll( '.kalcy-result__value' )
+			.querySelectorAll( '.phinomath-result__value' )
 			.forEach( ( node ) => ( node.textContent = '–' ) );
 		element
-			.querySelectorAll( '.kalcy-result__words' )
+			.querySelectorAll( '.phinomath-result__words' )
 			.forEach( ( node ) => ( node.textContent = '' ) );
 		if ( table ) {
 			table.tHead?.replaceChildren();

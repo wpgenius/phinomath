@@ -4,13 +4,13 @@
  *
  * Skipped on a single site. Run with: npm run test:integration:multisite
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Tests\Integration;
+namespace WPGenius\Phinomath\Tests\Integration;
 
-use WPGenius\Kalcy\Api;
-use WPGenius\Kalcy\Installer;
+use WPGenius\Phinomath\Api;
+use WPGenius\Phinomath\Installer;
 
 /**
  * Multisite behaviour.
@@ -37,7 +37,7 @@ class MultisiteTest extends \WP_UnitTestCase {
 	 * @param bool $active Whether it is network active.
 	 */
 	private function network_active( $active ) {
-		update_site_option( 'active_sitewide_plugins', $active ? array( plugin_basename( KALCY_FILE ) => time() ) : array() );
+		update_site_option( 'active_sitewide_plugins', $active ? array( plugin_basename( PHINOMATH_FILE ) => time() ) : array() );
 	}
 
 	public function test_a_new_site_is_set_up_when_the_plugin_is_network_active() {

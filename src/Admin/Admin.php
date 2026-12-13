@@ -2,12 +2,12 @@
 /**
  * Admin area (wp-admin): CSS/JS and the Settings link on the Plugins screen.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Admin;
+namespace WPGenius\Phinomath\Admin;
 
-use WPGenius\Kalcy\Api;
+use WPGenius\Phinomath\Api;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ class Admin extends Api {
 	 */
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( KALCY_FILE ), array( $this, 'add_settings_link' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( PHINOMATH_FILE ), array( $this, 'add_settings_link' ) );
 	}
 
 	/**
@@ -36,8 +36,8 @@ class Admin extends Api {
 		}
 
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_style( 'kalcy-admin', self::asset_url( 'assets/css/admin.css' ), array(), self::asset_version( 'assets/css/admin.css' ) );
-		wp_enqueue_script( 'kalcy-admin', self::asset_url( 'assets/js/admin.js' ), array( 'jquery', 'wp-color-picker' ), self::asset_version( 'assets/js/admin.js' ), true );
+		wp_enqueue_style( 'phinomath-admin', self::asset_url( 'assets/css/admin.css' ), array(), self::asset_version( 'assets/css/admin.css' ) );
+		wp_enqueue_script( 'phinomath-admin', self::asset_url( 'assets/js/admin.js' ), array( 'jquery', 'wp-color-picker' ), self::asset_version( 'assets/js/admin.js' ), true );
 	}
 
 	/**
@@ -48,7 +48,7 @@ class Admin extends Api {
 	 */
 	public function add_settings_link( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'kalcy-financial-calculators' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'phinomath-financial-calculators' ) . '</a>' );
 		return $links;
 	}
 }

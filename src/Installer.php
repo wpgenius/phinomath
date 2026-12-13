@@ -9,10 +9,10 @@
  *
  * Deleting data happens in uninstall.php, not here.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy;
+namespace WPGenius\Phinomath;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -87,7 +87,7 @@ class Installer extends Api {
 		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		if ( ! is_plugin_active_for_network( plugin_basename( KALCY_FILE ) ) ) {
+		if ( ! is_plugin_active_for_network( plugin_basename( PHINOMATH_FILE ) ) ) {
 			return;
 		}
 		switch_to_blog( (int) $site->blog_id );
@@ -101,7 +101,7 @@ class Installer extends Api {
 	 * @return void
 	 */
 	private static function deactivate_site() {
-		// Nothing to clean up yet: Kalcy adds no rewrite rules or scheduled jobs.
+		// Nothing to clean up yet: Phinomath adds no rewrite rules or scheduled jobs.
 	}
 
 	/**

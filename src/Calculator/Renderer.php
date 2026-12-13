@@ -5,16 +5,16 @@
  *
  * The markup is complete without JavaScript (labels, inputs, limits, result
  * labels); the calculator's script fills in the results, the chart and the
- * table. Each instance carries its own settings in data-kalcy-settings, so
+ * table. Each instance carries its own settings in data-phinomath-settings, so
  * several calculators work on one page.
  *
- * @package WPGenius\Kalcy
+ * @package WPGenius\Phinomath
  */
 
-namespace WPGenius\Kalcy\Calculator;
+namespace WPGenius\Phinomath\Calculator;
 
-use WPGenius\Kalcy\Api;
-use WPGenius\Kalcy\Assets;
+use WPGenius\Phinomath\Api;
+use WPGenius\Phinomath\Assets;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +50,7 @@ class Renderer {
 
 		$fields   = self::fields( self::site_fields( $type, $definition ), isset( $args['fields'] ) ? (array) $args['fields'] : array() );
 		$format   = self::format();
-		$id       = 'kalcy-' . ( ++self::$count );
+		$id       = 'phinomath-' . ( ++self::$count );
 		$settings = array(
 			'fields'   => array_map(
 				static function ( $field ) {
@@ -63,8 +63,8 @@ class Renderer {
 			'table'    => $definition['table']['columns'],
 			'messages' => $definition['messages'],
 			'i18n'     => array(
-				'year'  => __( 'Year', 'kalcy-financial-calculators' ),
-				'error' => __( 'Please check the values entered.', 'kalcy-financial-calculators' ),
+				'year'  => __( 'Year', 'phinomath-financial-calculators' ),
+				'error' => __( 'Please check the values entered.', 'phinomath-financial-calculators' ),
 			),
 		);
 		$words    = Words::number_words();
@@ -78,8 +78,8 @@ class Renderer {
 
 		$style = '';
 		foreach ( array(
-			'accent_color'   => '--kalcy-accent',
-			'accent_color_2' => '--kalcy-accent-2',
+			'accent_color'   => '--phinomath-accent',
+			'accent_color_2' => '--phinomath-accent-2',
 		) as $setting => $property ) {
 			$color = sanitize_hex_color( (string) Api::get_setting( $setting, '' ) );
 			if ( $color ) {
@@ -88,29 +88,29 @@ class Renderer {
 		}
 		$style = '' === $style ? '' : ' style="' . esc_attr( $style ) . '"';
 
-		$html  = '<div class="kalcy-calculator kalcy-calculator--' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '"';
-		$html .= ' data-kalcy-type="' . esc_attr( $type ) . '"';
-		$html .= ' data-kalcy-settings="' . esc_attr( (string) wp_json_encode( $settings ) ) . '"' . $style . '>';
+		$html  = '<div class="phinomath-calculator phinomath-calculator--' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '"';
+		$html .= ' data-phinomath-type="' . esc_attr( $type ) . '"';
+		$html .= ' data-phinomath-settings="' . esc_attr( (string) wp_json_encode( $settings ) ) . '"' . $style . '>';
 
-		$html .= '<div class="kalcy-calculator__body">';
-		$html .= '<div class="kalcy-calculator__inputs">';
+		$html .= '<div class="phinomath-calculator__body">';
+		$html .= '<div class="phinomath-calculator__inputs">';
 		foreach ( $fields as $key => $field ) {
 			$html .= self::field( $id, $key, $field, $format );
 		}
 		$html .= '</div>';
 
-		$html .= '<div class="kalcy-calculator__output">';
+		$html .= '<div class="phinomath-calculator__output">';
 		$html .= self::results( $definition['results'], $format );
-		$html .= '<p class="kalcy-message" role="alert" hidden></p>';
+		$html .= '<p class="phinomath-message" role="alert" hidden></p>';
 		$html .= self::chart( $id, $definition['chart']['label'], $definition['table']['label'] );
 		$html .= '</div>';
 		$html .= '</div>';
 
-		$html .= '<p class="kalcy-sr-only" aria-live="polite" data-kalcy-status></p>';
+		$html .= '<p class="phinomath-sr-only" aria-live="polite" data-phinomath-status></p>';
 
-		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'kalcy-financial-calculators' ) );
+		$disclaimer = (string) Api::get_setting( 'disclaimer', __( 'Results are estimates based on the values you enter. They are not financial advice.', 'phinomath-financial-calculators' ) );
 		if ( '' !== trim( $disclaimer ) ) {
-			$html .= '<p class="kalcy-disclaimer">' . esc_html( $disclaimer ) . '</p>';
+			$html .= '<p class="phinomath-disclaimer">' . esc_html( $disclaimer ) . '</p>';
 		}
 
 		$html .= '</div>';
@@ -120,7 +120,7 @@ class Renderer {
 
 	/**
 	 * A calculator's fields with the site-wide starting values and limits from
-	 * Settings → Kalcy applied (validated like any override).
+	 * Settings → Phinomath applied (validated like any override).
 	 *
 	 * @param string               $type       Calculator type.
 	 * @param array<string, mixed> $definition Calculator definition.
@@ -216,7 +216,7 @@ class Renderer {
 		 *
 		 * @param array $allowed Tags and their attributes, as for wp_kses().
 		 */
-		return (array) apply_filters( 'kalcy_allowed_html', $allowed );
+		return (array) apply_filters( 'phinomath_allowed_html', $allowed );
 	}
 
 	/**
@@ -262,12 +262,12 @@ class Renderer {
 				$spoken = '%';
 				break;
 			case 'years':
-				$suffix = _x( 'yr', 'years, short unit after a number', 'kalcy-financial-calculators' );
-				$spoken = __( 'years', 'kalcy-financial-calculators' );
+				$suffix = _x( 'yr', 'years, short unit after a number', 'phinomath-financial-calculators' );
+				$spoken = __( 'years', 'phinomath-financial-calculators' );
 				break;
 			case 'months':
-				$suffix = _x( 'mo', 'months, short unit after a number', 'kalcy-financial-calculators' );
-				$spoken = __( 'months', 'kalcy-financial-calculators' );
+				$suffix = _x( 'mo', 'months, short unit after a number', 'phinomath-financial-calculators' );
+				$spoken = __( 'months', 'phinomath-financial-calculators' );
 				break;
 		}
 
@@ -279,23 +279,23 @@ class Renderer {
 			esc_attr( self::number( $field['default'] ) )
 		);
 
-		$html  = '<div class="kalcy-field kalcy-field--' . esc_attr( $field['unit'] ) . '" data-field="' . esc_attr( $key ) . '">';
-		$html .= '<label class="kalcy-field__label" for="' . esc_attr( $input_id ) . '">' . esc_html( $field['label'] );
+		$html  = '<div class="phinomath-field phinomath-field--' . esc_attr( $field['unit'] ) . '" data-field="' . esc_attr( $key ) . '">';
+		$html .= '<label class="phinomath-field__label" for="' . esc_attr( $input_id ) . '">' . esc_html( $field['label'] );
 		if ( '' !== $spoken ) {
-			$html .= '<span class="kalcy-sr-only"> (' . esc_html( $spoken ) . ')</span>';
+			$html .= '<span class="phinomath-sr-only"> (' . esc_html( $spoken ) . ')</span>';
 		}
 		$html .= '</label>';
-		$html .= '<div class="kalcy-field__box">';
+		$html .= '<div class="phinomath-field__box">';
 		if ( '' !== $prefix ) {
-			$html .= '<span class="kalcy-field__unit" aria-hidden="true">' . esc_html( $prefix ) . '</span>';
+			$html .= '<span class="phinomath-field__unit" aria-hidden="true">' . esc_html( $prefix ) . '</span>';
 		}
-		$html .= '<input class="kalcy-field__number" type="number" inputmode="decimal" id="' . esc_attr( $input_id ) . '" ' . $attrs . ' data-default="' . esc_attr( self::number( $field['default'] ) ) . '">';
+		$html .= '<input class="phinomath-field__number" type="number" inputmode="decimal" id="' . esc_attr( $input_id ) . '" ' . $attrs . ' data-default="' . esc_attr( self::number( $field['default'] ) ) . '">';
 		if ( '' !== $suffix ) {
-			$html .= '<span class="kalcy-field__unit" aria-hidden="true">' . esc_html( $suffix ) . '</span>';
+			$html .= '<span class="phinomath-field__unit" aria-hidden="true">' . esc_html( $suffix ) . '</span>';
 		}
 		$html .= '</div>';
-		$html .= '<input class="kalcy-field__range" type="range" ' . $attrs . ' tabindex="-1" aria-hidden="true">';
-		$html .= '<div class="kalcy-field__limits" aria-hidden="true"><span data-limit="min">' . esc_html( self::limit( $field['min'], $field['unit'], $prefix, $suffix ) ) . '</span><span data-limit="max">' . esc_html( self::limit( $field['max'], $field['unit'], $prefix, $suffix ) ) . '</span></div>';
+		$html .= '<input class="phinomath-field__range" type="range" ' . $attrs . ' tabindex="-1" aria-hidden="true">';
+		$html .= '<div class="phinomath-field__limits" aria-hidden="true"><span data-limit="min">' . esc_html( self::limit( $field['min'], $field['unit'], $prefix, $suffix ) ) . '</span><span data-limit="max">' . esc_html( self::limit( $field['max'], $field['unit'], $prefix, $suffix ) ) . '</span></div>';
 		$html .= '</div>';
 
 		return $html;
@@ -309,14 +309,14 @@ class Renderer {
 	 * @return string
 	 */
 	private static function results( array $results, array $format ) {
-		$html = '<dl class="kalcy-results">';
+		$html = '<dl class="phinomath-results">';
 		foreach ( $results as $key => $result ) {
-			$class = 'kalcy-result' . ( $result['highlight'] ? ' kalcy-result--highlight' : '' );
+			$class = 'phinomath-result' . ( $result['highlight'] ? ' phinomath-result--highlight' : '' );
 			$html .= '<div class="' . esc_attr( $class ) . '" data-result="' . esc_attr( $key ) . '" data-format="' . esc_attr( $result['format'] ) . '"' . ( $result['highlight'] ? ' data-highlight' : '' ) . '>';
-			$html .= '<dt class="kalcy-result__label">' . esc_html( $result['label'] ) . '</dt>';
-			$html .= '<dd class="kalcy-result__value">&ndash;</dd>';
+			$html .= '<dt class="phinomath-result__label">' . esc_html( $result['label'] ) . '</dt>';
+			$html .= '<dd class="phinomath-result__value">&ndash;</dd>';
 			if ( $result['words'] && $format['words'] ) {
-				$html .= '<dd class="kalcy-result__words"></dd>';
+				$html .= '<dd class="phinomath-result__words"></dd>';
 			}
 			$html .= '</div>';
 		}
@@ -334,12 +334,12 @@ class Renderer {
 	 */
 	private static function chart( $id, $label, $table_label = '' ) {
 		$caption = '' !== $table_label ? $table_label : $label;
-		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'kalcy-financial-calculators' );
-		$html    = '<figure class="kalcy-chart">';
-		$html   .= '<div class="kalcy-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
-		$html   .= '<details class="kalcy-table">';
+		$summary = '' !== $table_label ? $table_label : __( 'Show the values as a table', 'phinomath-financial-calculators' );
+		$html    = '<figure class="phinomath-chart">';
+		$html   .= '<div class="phinomath-chart__canvas"><canvas role="img" aria-label="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $id ) . '-table"></canvas></div>';
+		$html   .= '<details class="phinomath-table">';
 		$html   .= '<summary>' . esc_html( $summary ) . '</summary>';
-		$html   .= '<div class="kalcy-table__scroll"><table id="' . esc_attr( $id ) . '-table"><caption>' . esc_html( $caption ) . '</caption><thead></thead><tbody></tbody></table></div>';
+		$html   .= '<div class="phinomath-table__scroll"><table id="' . esc_attr( $id ) . '-table"><caption>' . esc_html( $caption ) . '</caption><thead></thead><tbody></tbody></table></div>';
 		$html   .= '</details>';
 		$html   .= '</figure>';
 		return $html;

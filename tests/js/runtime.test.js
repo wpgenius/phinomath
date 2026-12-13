@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * Load a fresh copy of the runtime (window.kalcy).
+ * Load a fresh copy of the runtime (window.phinomath).
  *
- * @return {Promise<Object>} window.kalcy.
+ * @return {Promise<Object>} window.phinomath.
  */
 async function loadRuntime() {
 	vi.resetModules();
-	delete window.kalcy;
+	delete window.phinomath;
 	await import( '../../src/runtime/index.js' );
-	return window.kalcy;
+	return window.phinomath;
 }
 
 /**
@@ -21,10 +21,10 @@ async function loadRuntime() {
  */
 function calculator( type, id ) {
 	const element = document.createElement( 'div' );
-	element.className = 'kalcy-calculator';
+	element.className = 'phinomath-calculator';
 	element.id = id;
-	element.dataset.kalcyType = type;
-	element.dataset.kalcySettings = '{}';
+	element.dataset.phinomathType = type;
+	element.dataset.phinomathSettings = '{}';
 	document.body.appendChild( element );
 	return element;
 }
@@ -36,8 +36,8 @@ beforeEach( () => {
 describe( 'init', () => {
 	it( 'starts the other calculators when one fails to start', async () => {
 		const runtime = await loadRuntime();
-		calculator( 'broken', 'kalcy-1' );
-		const good = calculator( 'good', 'kalcy-2' );
+		calculator( 'broken', 'phinomath-1' );
+		const good = calculator( 'good', 'phinomath-2' );
 		const error = vi
 			.spyOn( console, 'error' )
 			.mockImplementation( () => {} );
@@ -56,11 +56,11 @@ describe( 'init', () => {
 	it( 'destroys instances whose markup was removed (editor preview refreshes)', async () => {
 		const runtime = await loadRuntime();
 		const destroy = vi.fn();
-		const first = calculator( 'sip', 'kalcy-1' );
+		const first = calculator( 'sip', 'phinomath-1' );
 		runtime.register( 'sip', () => ( { destroy } ) );
 
 		first.remove();
-		calculator( 'sip', 'kalcy-1' );
+		calculator( 'sip', 'phinomath-1' );
 		runtime.init();
 
 		expect( destroy ).toHaveBeenCalledTimes( 1 );
@@ -69,15 +69,15 @@ describe( 'init', () => {
 	it( 'destroys the instances in a container on request', async () => {
 		const runtime = await loadRuntime();
 		const destroy = vi.fn();
-		const element = calculator( 'sip', 'kalcy-1' );
+		const element = calculator( 'sip', 'phinomath-1' );
 		runtime.register( 'sip', () => ( { destroy } ) );
 
 		runtime.destroy( document.body );
 
 		expect( destroy ).toHaveBeenCalledTimes( 1 );
-		expect( element.dataset.kalcyReady ).toBeUndefined();
+		expect( element.dataset.phinomathReady ).toBeUndefined();
 		// It can be started again afterwards.
 		runtime.init();
-		expect( element.dataset.kalcyReady ).toBe( '1' );
+		expect( element.dataset.phinomathReady ).toBe( '1' );
 	} );
 } );
