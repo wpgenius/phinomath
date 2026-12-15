@@ -53,6 +53,22 @@ Settings → Phinomath:
 
 Phinomath doesn't collect, store or send any visitor data. Calculations run in the visitor's browser, it sets no cookies and it loads nothing from other sites.
 
+= Source code and build =
+
+The readable source of every compiled file ships in the plugin, and the full project is public on GitHub: https://github.com/wpgenius/phinomath
+
+* `blocks/calculator/` → `build/calculator/` (the block editor script).
+* `src/runtime/` → `build/runtime/` (the front-end runtime, which bundles Chart.js).
+* `src/calculators/<type>/` → `build/calculators/<type>/` (one script per calculator).
+* `src/vendor/financial-calculators/` is the formula library, unminified.
+
+To build it yourself with Node.js 20.19 or later: `git clone https://github.com/wpgenius/phinomath.git`, then `npm install` and `npm run build`. The build uses @wordpress/scripts (webpack); the config is `webpack.config.js` in the repository.
+
+Bundled library sources:
+
+* financial-calculators: https://github.com/wpgenius/financial-calculators-js
+* Chart.js: https://github.com/chartjs/Chart.js
+
 == Installation ==
 
 1. In Plugins → Add New, search for "Phinomath", or upload the zip.
@@ -83,11 +99,11 @@ All text, including amounts in words and the short units on the chart (K, L, Cr,
 All bundled code is GPL-compatible, loaded from your own site (no CDN), with its readable source in the plugin:
 
 * [financial-calculators](https://github.com/wpgenius/financial-calculators-js) 1.2.0 (MIT): formulas, number formatting and amounts in words. Source in `src/vendor/financial-calculators/`.
-* [Chart.js](https://www.chartjs.org/) 4.6 (MIT): the charts.
+* [Chart.js](https://github.com/chartjs/Chart.js) 4.6 (MIT): the charts. Bundled, minified, in `build/runtime/index.js`.
 
 Their licence notices are in `THIRD-PARTY-NOTICES.txt`.
 
-The plugin's own source, including the block, is on [GitHub](https://github.com/wpgenius/phinomath).
+The plugin's own source ships in the plugin and is on [GitHub](https://github.com/wpgenius/phinomath); see "Source code and build" in the description.
 
 = Is my data deleted when I delete the plugin? =
 
