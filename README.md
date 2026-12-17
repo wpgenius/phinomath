@@ -3,8 +3,12 @@
 [![Latest release](https://img.shields.io/github/v/release/wpgenius/phinomath)](https://github.com/wpgenius/phinomath/releases/latest)
 [![CI](https://github.com/wpgenius/phinomath/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/phinomath/actions/workflows/ci.yml)
 [![Release](https://github.com/wpgenius/phinomath/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/phinomath/actions/workflows/release.yml)
+[![Deploy](https://github.com/wpgenius/phinomath/actions/workflows/deploy.yml/badge.svg)](https://github.com/wpgenius/phinomath/actions/workflows/deploy.yml)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/phinomath/main/.wordpress-org/blueprints/blueprint.json)
+[![WordPress.org](https://img.shields.io/wordpress/plugin/v/phinomath?label=WordPress.org)](https://wordpress.org/plugins/phinomath/)
+[![WordPress tested](https://img.shields.io/wordpress/plugin/tested/phinomath)](https://wordpress.org/plugins/phinomath/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/phinomath)](https://wordpress.org/plugins/phinomath/)
 
 SIP, lump sum, SWP, goal and EMI calculators with live results and charts. A visitor
 fills in a short form, and the result appears as an animated chart.
