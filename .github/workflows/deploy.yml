@@ -18,7 +18,7 @@ name: Deploy
 #                   SSH_KNOWN_HOSTS (output of `ssh-keyscan -p PORT HOST`)
 #
 #   wporg  WordPress.org plugin SVN: trunk/, tags/X.Y.Z/ and assets/
-#          (assets come from .wordpress-org/ in this repo, if present).
+#          (assets come from .wordpress-org/ on the default branch, if present).
 #          vars:    WPORG_SLUG (defaults to PLUGIN_SLUG, then the repo name)
 #          secrets: SVN_USERNAME, SVN_PASSWORD
 #
@@ -264,6 +264,7 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           WPORG_SLUG: ${{ vars.WPORG_SLUG || vars.PLUGIN_SLUG }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'main' }}
         run: |
           set -euo pipefail
           slug="${WPORG_SLUG:-${GITHUB_REPOSITORY#*/}}"
@@ -276,6 +277,18 @@ jobs:
           svn ls "$url" --non-interactive >/dev/null || { echo "::error::$url is not reachable (is the plugin approved on WordPress.org?)"; exit 1; }
           echo "::notice::$url exists. SVN_USERNAME and SVN_PASSWORD are not tested here (plugin SVN is publicly readable); they are used when the release is committed."
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          # Directory images come from the default branch, not the released
+          # commit, so images merged after a release still go out.
+          assets="$RUNNER_TEMP/wporg-assets"
+          mkdir -p "$assets"
+          git fetch --quiet --depth 1 origin "$DEFAULT_BRANCH"
+          if git cat-file -e FETCH_HEAD:.wordpress-org 2>/dev/null; then
+            git archive FETCH_HEAD .wordpress-org | tar -x -C "$assets"
+            echo "Directory images from $DEFAULT_BRANCH:"; (cd "$assets/.wordpress-org" && find . -type f | sort)
+            echo "assets=$assets/.wordpress-org" >> "$GITHUB_OUTPUT"
+          else
+            echo "No .wordpress-org/ on $DEFAULT_BRANCH: assets/ is left as it is."
+          fi
 
       - name: WordPress.org - commit trunk, tag and assets
         if: env.DEPLOY_METHOD == 'wporg' && env.UPLOAD == 'true'
@@ -285,6 +298,7 @@ jobs:
           URL: ${{ steps.wporg.outputs.url }}
           VERSION: ${{ steps.tag.outputs.version }}
           PKG: ${{ steps.pkg.outputs.dir }}
+          ASSETS: ${{ steps.wporg.outputs.assets }}
         run: |
           set -euo pipefail
           svn_dir="$RUNNER_TEMP/svn"
@@ -295,8 +309,8 @@ jobs:
             echo "::error::tags/$VERSION already exists on WordPress.org"; exit 1
           fi
           rsync -rc --delete --exclude='.svn' "$PKG/" trunk/
-          if [ -d "$GITHUB_WORKSPACE/.wordpress-org" ]; then
-            rsync -rc --delete --exclude='.svn' "$GITHUB_WORKSPACE/.wordpress-org/" assets/
+          if [ -n "$ASSETS" ] && [ -d "$ASSETS" ]; then
+            rsync -rc --delete --exclude='.svn' "$ASSETS/" assets/
           fi
           svn add --force --quiet trunk assets
           svn status | awk '/^!/ {print $2}' | xargs -r svn delete --quiet
