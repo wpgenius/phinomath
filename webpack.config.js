@@ -3,6 +3,7 @@
  *
  * - blocks/<name>/block.json    → build/<name>/          (blocks, found by wp-scripts)
  * - src/runtime/index.js        → build/runtime/index.js (shared runtime: Chart.js, registry)
+ * - src/runtime/elementor.js    → build/runtime/elementor.js (Elementor content)
  * - src/calculators/<type>/view.js → build/calculators/<type>/view.js (+ view.css)
  *
  * Each entry gets an index.asset.php / view.asset.php with its dependencies
@@ -45,6 +46,7 @@ module.exports = {
 		return {
 			...blocks,
 			'runtime/index': './src/runtime/index.js',
+			'runtime/elementor': './src/runtime/elementor.js',
 			...calculatorEntries(),
 		};
 	},

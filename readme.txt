@@ -8,7 +8,7 @@ Stable tag: 1.1.11
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode.
+SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block, an Elementor widget or a shortcode.
 
 == Description ==
 
@@ -25,6 +25,7 @@ Phinomath adds financial calculators to your site. Visitors move a slider or typ
 = Add a calculator =
 
 * **Block**: add the "Phinomath Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
+* **Elementor**: drag a calculator from the Phinomath category in Elementor's panel. Each calculator is its own widget, with starting values and limits, colours and typography.
 * **Shortcode**: `[phinomath type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
 
 Set a field's starting value or limits in the shortcode with the field name, plus `_min`, `_max` or `_step` for its limits:
@@ -40,7 +41,7 @@ Settings → Phinomath:
 * Currency symbol and its position, digit grouping (Indian: 12,34,567 or international: 1,234,567) and amounts in words.
 * Main and second colour.
 * The disclaimer under every calculator.
-* Starting values and limits of each calculator for the whole site. A block or shortcode can still change them.
+* Starting values and limits of each calculator for the whole site. A block, Elementor widget or shortcode can still change them.
 
 = Built for every visitor =
 

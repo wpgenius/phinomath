@@ -81,3 +81,40 @@ describe( 'init', () => {
 		expect( element.dataset.phinomathReady ).toBe( '1' );
 	} );
 } );
+
+describe( 'IDs in page builders', () => {
+	it( 'renames a calculator added above a running one with the same ID', async () => {
+		const runtime = await loadRuntime();
+		// Browsers return the first match in page order; happy-dom doesn't.
+		const lookup = vi
+			.spyOn( document, 'getElementById' )
+			.mockImplementation( ( id ) =>
+				document.querySelector( `[id="${ id }"]` )
+			);
+		const markup =
+			'<label for="phinomath-1-years">Years</label>' +
+			'<div class="phinomath-field" data-field="years"><input id="phinomath-1-years" class="phinomath-field__number" value="5"></div>';
+		runtime.register( 'sip', ( element, settings ) =>
+			runtime.mount( element, settings, { calculate: () => ( {} ) } )
+		);
+
+		const running = calculator( 'sip', 'phinomath-1' );
+		running.innerHTML = markup;
+		runtime.init();
+
+		const added = calculator( 'sip', 'phinomath-1' );
+		added.innerHTML = markup;
+		document.body.prepend( added );
+		runtime.init();
+
+		expect( running.id ).toBe( 'phinomath-1' );
+		expect( added.id ).not.toBe( 'phinomath-1' );
+		expect( added.querySelector( 'label' ).getAttribute( 'for' ) ).toBe(
+			added.querySelector( 'input' ).id
+		);
+		expect( added.querySelector( 'input' ).id ).not.toBe(
+			running.querySelector( 'input' ).id
+		);
+		lookup.mockRestore();
+	} );
+} );

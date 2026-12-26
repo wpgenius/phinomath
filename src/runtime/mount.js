@@ -38,13 +38,23 @@ let renamed = 0;
  * point at another calculator. Every ID inside the instance starts with the
  * element's own ID, so they are all moved to a new prefix together.
  *
+ * Page builders can add calculators in any order, so being the first match on
+ * the page isn't enough: a calculator already running further down keeps its
+ * ID, and the new one is renamed.
+ *
  * @param {HTMLElement} element Calculator element.
  * @return {void}
  */
 export function ensureUniqueIds( element ) {
 	const id = element.id;
 	const doc = element.ownerDocument;
-	if ( ! id || ! doc || doc.getElementById( id ) === element ) {
+	if ( ! id || ! doc ) {
+		return;
+	}
+	const running = Array.from(
+		doc.querySelectorAll( '.phinomath-calculator[data-phinomath-ready]' )
+	).some( ( other ) => other !== element && other.id === id );
+	if ( ! running && doc.getElementById( id ) === element ) {
 		return;
 	}
 	let prefix;

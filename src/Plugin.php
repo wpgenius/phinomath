@@ -64,6 +64,7 @@ final class Plugin {
 			Assets::class,
 			Blocks\Blocks::class,
 			Shortcode::class,
+			Elementor\Elementor::class,
 		);
 
 		// wp-admin only.

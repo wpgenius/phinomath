@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Phinomath – Financial Calculators 1.0.0\n"
+"Project-Id-Version: Phinomath – Financial Calculators 1.1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/phinomath\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T11:15:38+00:00\n"
+"POT-Creation-Date: 2026-12-26T10:50:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: phinomath\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: phinomath.php:5
-msgid "SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block or a shortcode."
+msgid "SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block, an Elementor widget or a shortcode."
 msgstr ""
 
 #. Author of the plugin
@@ -88,10 +88,12 @@ msgid "Show results in words too, e.g. \"Two Lakh Fifty Thousand\" or \"Two Hund
 msgstr ""
 
 #: src/Admin/Settings.php:88
+#: src/Elementor/Widget.php:198
 msgid "Colours"
 msgstr ""
 
 #: src/Admin/Settings.php:92
+#: src/Elementor/Widget.php:203
 msgid "Main colour"
 msgstr ""
 
@@ -100,6 +102,7 @@ msgid "Highlighted result, sliders and the first chart series."
 msgstr ""
 
 #: src/Admin/Settings.php:98
+#: src/Elementor/Widget.php:204
 msgid "Second colour"
 msgstr ""
 
@@ -148,6 +151,7 @@ msgstr ""
 
 #: src/Admin/Settings.php:192
 #: src/Admin/Settings.php:193
+#: src/Elementor/Elementor.php:63
 msgid "Phinomath"
 msgstr ""
 
@@ -156,6 +160,7 @@ msgid "You can use:"
 msgstr ""
 
 #: src/Admin/Settings.php:511
+#: src/Elementor/Widget.php:156
 #: build/calculator/index.js:1
 msgid "Starting value"
 msgstr ""
@@ -169,6 +174,7 @@ msgid "Highest"
 msgstr ""
 
 #: src/Admin/Settings.php:514
+#: src/Elementor/Widget.php:159
 #: build/calculator/index.js:1
 msgid "Step"
 msgstr ""
@@ -685,6 +691,53 @@ msgstr ""
 msgid "The money runs out in year {year}, month {month}. Lower the monthly withdrawal to make it last longer."
 msgstr ""
 
+#: src/Elementor/Widget.php:157
+#: build/calculator/index.js:1
+msgid "Lowest value"
+msgstr ""
+
+#: src/Elementor/Widget.php:158
+#: build/calculator/index.js:1
+msgid "Highest value"
+msgstr ""
+
+#: src/Elementor/Widget.php:178
+#: build/calculator/index.js:1
+msgid "Leave a box empty to use the calculator’s own value."
+msgstr ""
+
+#: src/Elementor/Widget.php:205
+msgid "Text"
+msgstr ""
+
+#: src/Elementor/Widget.php:206
+msgid "Secondary text"
+msgstr ""
+
+#: src/Elementor/Widget.php:207
+msgid "Background"
+msgstr ""
+
+#: src/Elementor/Widget.php:208
+msgid "Border"
+msgstr ""
+
+#: src/Elementor/Widget.php:236
+msgid "Typography"
+msgstr ""
+
+#: src/Elementor/Widget.php:241
+msgid "Input labels"
+msgstr ""
+
+#: src/Elementor/Widget.php:242
+msgid "Result labels"
+msgstr ""
+
+#: src/Elementor/Widget.php:243
+msgid "Result values"
+msgstr ""
+
 #. translators: %s: list of calculator types, e.g. "sip, lumpsum, emi".
 #: src/Shortcode.php:110
 #, php-format
@@ -703,18 +756,6 @@ msgstr ""
 
 #: build/calculator/index.js:1
 msgid "Calculator"
-msgstr ""
-
-#: build/calculator/index.js:1
-msgid "Leave a box empty to use the calculator’s own value."
-msgstr ""
-
-#: build/calculator/index.js:1
-msgid "Lowest value"
-msgstr ""
-
-#: build/calculator/index.js:1
-msgid "Highest value"
 msgstr ""
 
 #: build/calculator/index.js:1
