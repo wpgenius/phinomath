@@ -6,6 +6,8 @@
  *   from build/runtime/index.js.
  * - phinomath-<type>:  one per calculator, from build/calculators/<type>/view.js
  *   (+ its CSS), depending on phinomath-runtime.
+ * - phinomath-elementor: starts calculators in content Elementor adds later,
+ *   from build/runtime/elementor.js. Tiny; only on pages Elementor renders.
  *
  * Nothing is enqueued here: a calculator's render function calls
  * Assets::enqueue( $type ), so a page loads only the calculators it shows.
@@ -28,6 +30,11 @@ class Assets extends Api {
 	const RUNTIME = 'phinomath-runtime';
 
 	/**
+	 * Handle of the script that starts calculators in Elementor content.
+	 */
+	const ELEMENTOR = 'phinomath-elementor';
+
+	/**
 	 * Register on init, so blocks, shortcodes and widgets can use the handles.
 	 */
 	public function __construct() {
@@ -41,6 +48,7 @@ class Assets extends Api {
 	 */
 	public static function register() {
 		self::register_entry( self::RUNTIME, 'runtime/index' );
+		self::register_entry( self::ELEMENTOR, 'runtime/elementor' );
 
 		foreach ( self::calculator_types() as $type ) {
 			self::register_entry( self::handle( $type ), 'calculators/' . $type . '/view', array( self::RUNTIME ) );

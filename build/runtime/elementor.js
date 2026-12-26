@@ -1,0 +1,1 @@
+(()=>{let n=!1;function e(){const e=window.elementorFrontend?.hooks;!n&&e?.addAction&&(n=!0,e.addAction("frontend/element_ready/widget",n=>{const e=n?.[0];e&&window.phinomath?.init(e)}))}window.addEventListener("elementor/frontend/init",e),e()})();
