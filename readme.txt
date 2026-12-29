@@ -4,7 +4,7 @@ Tags: calculator, sip calculator, emi calculator, financial calculator, investme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,18 @@ Only if "Delete data on uninstall" is ticked in the settings. On a multisite net
 5. Settings: currency, number format, colours, disclaimer and each calculator's limits.
 
 == Changelog ==
+
+= 1.3.0 - 2026-12-29 =
+
+* Enhancement: Fixed deposit (FD) calculator
+* Enhancement: Step-up SIP calculator
+* Enhancement: Recurring deposit (RD) calculator
+* Enhancement: PPF calculator
+* Enhancement: CAGR calculator
+* Enhancement: Retirement calculator
+* Fix: Number boxes no longer stretch beside long labels on phones
+* Fix: Settings ignore numbers that are too large to store
+* Maintenance: financial-calculators library updated to 1.3.0
 
 = 1.2.0 - 2026-12-26 =
 
