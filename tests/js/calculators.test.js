@@ -288,3 +288,158 @@ describe( 'EMI', () => {
 		expect( Math.round( table.points.at( -1 ).balance ) ).toBe( 0 );
 	} );
 } );
+
+/*
+ * The expected amounts below were worked out month by month in a separate
+ * script, not with the library.
+ */
+describe( 'Step-up SIP', () => {
+	it( 'raises the investment every year', async () => {
+		const spec = await specFor( 'step-up-sip' );
+		const shown = spec.results(
+			spec.calculate(
+				{
+					monthlyAmount: 25000,
+					stepUpRate: 10,
+					annualRate: 12,
+					years: 10,
+				},
+				calc
+			)
+		);
+
+		expect( Math.round( shown.invested ) ).toBe( 4781227 );
+		expect( Math.round( shown.total ) ).toBe( 8435816 );
+		expect( Math.round( shown.finalMonthlyAmount ) ).toBe( 58949 );
+	} );
+} );
+
+describe( 'Fixed deposit', () => {
+	const values = {
+		amount: 100000,
+		annualRate: 7,
+		years: 5,
+		compoundingPerYear: 4,
+	};
+
+	it( 'keeps the interest until maturity', async () => {
+		const spec = await specFor( 'fd' );
+		const shown = spec.results(
+			spec.calculate( { ...values, payout: 0 }, calc )
+		);
+
+		expect( Math.round( shown.total ) ).toBe( 141478 );
+		expect( shown.payoutAmount ).toBeNull();
+	} );
+
+	it( 'pays the interest out', async () => {
+		const spec = await specFor( 'fd' );
+		const shown = ( payout ) =>
+			spec.results( spec.calculate( { ...values, payout }, calc ) );
+
+		expect( Math.round( shown( 1 ).payoutAmount ) ).toBe( 580 );
+		expect( Math.round( shown( 3 ).payoutAmount ) ).toBe( 1750 );
+		expect( Math.round( shown( 3 ).total ) ).toBe( 135000 );
+		expect( Math.round( shown( 12 ).payoutAmount ) ).toBe( 7186 );
+	} );
+} );
+
+describe( 'Recurring deposit', () => {
+	it( 'compounds every quarter', async () => {
+		const spec = await specFor( 'rd' );
+		const shown = spec.results(
+			spec.calculate(
+				{ monthlyAmount: 5000, annualRate: 7, years: 5 },
+				calc
+			)
+		);
+
+		expect( shown.invested ).toBe( 300000 );
+		expect( Math.round( shown.total ) ).toBe( 359664 );
+	} );
+} );
+
+describe( 'PPF', () => {
+	it( 'matches the reference values, in the chart and the table', async () => {
+		const spec = await specFor( 'ppf' );
+		const result = spec.calculate(
+			{ yearlyAmount: 150000, annualRate: 7.1, years: 15 },
+			calc
+		);
+		const rows = spec.table( result ).points;
+		const points = spec.chart( result ).points;
+
+		expect( Math.round( spec.results( result ).total ) ).toBe( 4068209 );
+		expect( rows ).toHaveLength( 15 );
+		// The same balance stands beside the same year in both.
+		expect( rows[ 0 ].month ).toBe( points[ 1 ].month );
+		expect( rows[ 0 ].balance ).toBe( points[ 1 ].total );
+	} );
+} );
+
+describe( 'CAGR', () => {
+	it( 'gives the yearly rate of a gain and of a loss', async () => {
+		const spec = await specFor( 'cagr' );
+		const shown = ( endValue ) =>
+			spec.results(
+				spec.calculate(
+					{ startValue: 100000, endValue, years: 5 },
+					calc
+				)
+			);
+
+		expect( shown( 200000 ).cagr ).toBeCloseTo( 14.8698, 4 );
+		expect( shown( 200000 ).totalReturn ).toBe( 100 );
+		expect( shown( 50000 ).cagr ).toBeCloseTo( -12.9449, 4 );
+		expect( shown( 0 ).cagr ).toBe( -100 );
+	} );
+} );
+
+describe( 'Retirement', () => {
+	const settings = { messages: { covered: 'Covered.', ages: 'Ages.' } };
+	const values = {
+		currentAge: 30,
+		retirementAge: 60,
+		lifeExpectancy: 85,
+		monthlyExpenses: 50000,
+		currentSavings: 500000,
+		inflationRate: 6,
+		annualRate: 12,
+		retirementRate: 7,
+	};
+
+	it( 'finds the savings that last and the investment that builds them', async () => {
+		const spec = await specFor( 'retirement', settings );
+		const result = spec.calculate( values, calc );
+		const shown = spec.results( result );
+
+		expect( Math.round( shown.expensesAtRetirement ) ).toBe( 287175 );
+		expect( Math.round( shown.corpus ) ).toBe( 72926275 );
+		expect( Math.round( shown.savingsFutureValue ) ).toBe( 14979961 );
+		expect( Math.round( shown.monthlyInvestment ) ).toBe( 16416 );
+		expect( spec.message( result ) ).toBe( '' );
+		const points = spec.chart( result ).points;
+		expect( points ).toHaveLength( 56 );
+		expect( Math.round( points.at( -1 ).balance ) ).toBe( 0 );
+	} );
+
+	it( 'says when the savings already cover it', async () => {
+		const spec = await specFor( 'retirement', settings );
+		const result = spec.calculate(
+			{ ...values, currentSavings: 50000000 },
+			calc
+		);
+
+		expect( spec.results( result ).monthlyInvestment ).toBe( 0 );
+		expect( spec.message( result ) ).toBe( 'Covered.' );
+	} );
+
+	it( 'explains ages in the wrong order', async () => {
+		const spec = await specFor( 'retirement', settings );
+		const wrong = { ...values, retirementAge: 30 };
+
+		expect( () => spec.calculate( wrong, calc ) ).toThrow( RangeError );
+		expect( spec.error( wrong ) ).toBe( 'Ages.' );
+		expect( spec.error( values ) ).toBe( '' );
+	} );
+} );

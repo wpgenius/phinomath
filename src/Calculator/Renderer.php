@@ -133,7 +133,8 @@ class Renderer {
 
 	/**
 	 * Apply per-instance overrides to the defined fields. Every value is
-	 * numeric, min < max, step > 0 and the default stays between min and max.
+	 * a finite number, min < max, step > 0 and the default stays between min and
+	 * max. A choice only takes a starting value from its list.
 	 *
 	 * @param array<string, array<string, mixed>> $fields    Defined fields.
 	 * @param array<string, mixed>                $overrides Field key => overrides.
@@ -142,8 +143,14 @@ class Renderer {
 	public static function fields( array $fields, array $overrides ) {
 		foreach ( $fields as $key => $field ) {
 			$override = isset( $overrides[ $key ] ) ? (array) $overrides[ $key ] : array();
+			if ( ! empty( $field['options'] ) ) {
+				if ( isset( $override['default'] ) && is_numeric( $override['default'] ) && in_array( (float) $override['default'], array_column( $field['options'], 'value' ), true ) ) {
+					$fields[ $key ]['default'] = (float) $override['default'];
+				}
+				continue;
+			}
 			foreach ( array( 'min', 'max', 'step', 'default' ) as $prop ) {
-				if ( isset( $override[ $prop ] ) && is_numeric( $override[ $prop ] ) ) {
+				if ( isset( $override[ $prop ] ) && is_numeric( $override[ $prop ] ) && is_finite( (float) $override[ $prop ] ) ) {
 					$field[ $prop ] = (float) $override[ $prop ];
 				}
 			}
@@ -191,6 +198,11 @@ class Renderer {
 				'inputmode' => true,
 				'tabindex'  => true,
 			),
+			'select'  => $common,
+			'option'  => array(
+				'value'    => true,
+				'selected' => true,
+			),
 			'dl'      => $common,
 			'dt'      => $common,
 			'dd'      => $common,
@@ -235,7 +247,7 @@ class Renderer {
 	}
 
 	/**
-	 * One input: a number box and a slider for the same value.
+	 * One input: a number box and a slider for the same value, or a list.
 	 *
 	 * @param string               $id     Instance ID.
 	 * @param string               $key    Field key.
@@ -245,9 +257,12 @@ class Renderer {
 	 */
 	private static function field( $id, $key, array $field, array $format ) {
 		$input_id = $id . '-' . $key;
-		$prefix   = '';
-		$suffix   = '';
-		$spoken   = ''; // The unit for screen readers (the visible one is hidden from them).
+		if ( ! empty( $field['options'] ) ) {
+			return self::choice( $input_id, $key, $field );
+		}
+		$prefix = '';
+		$suffix = '';
+		$spoken = ''; // The unit for screen readers (the visible one is hidden from them).
 		switch ( $field['unit'] ) {
 			case 'money':
 				if ( 'after' === $format['position'] ) {
@@ -297,6 +312,27 @@ class Renderer {
 		$html .= '<input class="phinomath-field__range" type="range" ' . $attrs . ' tabindex="-1" aria-hidden="true">';
 		$html .= '<div class="phinomath-field__limits" aria-hidden="true"><span data-limit="min">' . esc_html( self::limit( $field['min'], $field['unit'], $prefix, $suffix ) ) . '</span><span data-limit="max">' . esc_html( self::limit( $field['max'], $field['unit'], $prefix, $suffix ) ) . '</span></div>';
 		$html .= '</div>';
+
+		return $html;
+	}
+
+	/**
+	 * A choice from a list.
+	 *
+	 * @param string               $input_id Input ID.
+	 * @param string               $key      Field key.
+	 * @param array<string, mixed> $field    Field with 'options'.
+	 * @return string
+	 */
+	private static function choice( $input_id, $key, array $field ) {
+		$html  = '<div class="phinomath-field phinomath-field--choice" data-field="' . esc_attr( $key ) . '">';
+		$html .= '<label class="phinomath-field__label" for="' . esc_attr( $input_id ) . '">' . esc_html( $field['label'] ) . '</label>';
+		$html .= '<div class="phinomath-field__box">';
+		$html .= '<select class="phinomath-field__select" id="' . esc_attr( $input_id ) . '" data-default="' . esc_attr( self::number( $field['default'] ) ) . '">';
+		foreach ( $field['options'] as $option ) {
+			$html .= '<option value="' . esc_attr( self::number( $option['value'] ) ) . '"' . ( $option['value'] === $field['default'] ? ' selected="selected"' : '' ) . '>' . esc_html( $option['label'] ) . '</option>';
+		}
+		$html .= '</select></div></div>';
 
 		return $html;
 	}

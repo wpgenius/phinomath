@@ -1,0 +1,1 @@
+window.phinomath.register("cagr",(t,a,e)=>e.mount(t,a,{calculate:(t,a)=>a.cagr(t),results:t=>({gain:t.gain,totalReturn:t.totalReturn,cagr:t.cagr}),chart:t=>({type:"line",points:t.series,series:["value"]})}));

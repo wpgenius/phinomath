@@ -6,6 +6,7 @@
  *     window.phinomath.register( 'sip', ( element, settings, runtime ) =>
  *         runtime.mount( element, settings, {
  *             calculate: ( values, calc ) => calc.sip( values ),
+ *             // A result that is null hides its row.
  *             results: ( result ) => ( { invested: result.invested, total: result.total } ),
  *             chart: ( result ) => ( {
  *                 type: 'line',
@@ -15,6 +16,8 @@
  *             } ),
  *             // Optional: a note under the results, e.g. a warning.
  *             message: ( result, format ) => '',
+ *             // Optional: what to say when calculate() refuses the values.
+ *             error: ( values ) => '',
  *             // Optional: table rows when they differ from the chart (e.g. a
  *             // repayment schedule): { points, series }. Defaults to the chart.
  *             table: ( result ) => ( { points: [], series: [] } ),
@@ -84,7 +87,7 @@ export function ensureUniqueIds( element ) {
  *
  * @param {Object} calc     The financial-calculators library.
  * @param {Object} settings Instance settings.
- * @return {Object} { money, number, compact, words, enabledWords }
+ * @return {Object} { money, number, percent, compact, words, enabledWords }
  */
 export function createFormat( calc, settings ) {
 	const format = settings?.format || {};
@@ -106,6 +109,8 @@ export function createFormat( calc, settings ) {
 			calc.formatCurrency( Math.round( value ), currency ),
 		number: ( value ) =>
 			calc.formatNumber( value, { system, decimals: 0 } ),
+		percent: ( value ) =>
+			`${ calc.formatNumber( value, { system, decimals: 2 } ) }%`,
 		// The library ends short numbers with an English unit ("2.5L").
 		compact: ( value ) =>
 			calc
@@ -173,7 +178,10 @@ export function mount( element, settings, runtime, spec ) {
 		element.querySelectorAll( '.phinomath-field' )
 	).map( ( wrapper ) => {
 		const key = wrapper.dataset.field;
-		const number = wrapper.querySelector( '.phinomath-field__number' );
+		// A number box with a slider, or a list of choices.
+		const number = wrapper.querySelector(
+			'.phinomath-field__number, .phinomath-field__select'
+		);
 		const range = wrapper.querySelector( '.phinomath-field__range' );
 		return {
 			key,
@@ -229,12 +237,18 @@ export function mount( element, settings, runtime, spec ) {
 			if ( ! row ) {
 				return;
 			}
+			row.hidden = value === null;
+			if ( row.hidden ) {
+				return;
+			}
 			const kind = row.dataset.format || 'money';
 			let text = String( value );
 			if ( kind === 'money' ) {
 				text = format.money( value );
 			} else if ( kind === 'number' ) {
 				text = format.number( value );
+			} else if ( kind === 'percent' ) {
+				text = format.percent( value );
 			}
 			row.querySelector( '.phinomath-result__value' ).textContent = text;
 			const words = row.querySelector( '.phinomath-result__words' );
@@ -399,9 +413,9 @@ export function mount( element, settings, runtime, spec ) {
 	};
 
 	// A failed calculation must not leave the last answer on screen.
-	const showError = () => {
+	const showError = ( text ) => {
 		window.clearTimeout( statusTimer );
-		showMessage( i18n.error || 'Please check the values entered.' );
+		showMessage( text || i18n.error || 'Please check the values entered.' );
 		element
 			.querySelectorAll( '.phinomath-result__value' )
 			.forEach( ( node ) => ( node.textContent = '–' ) );
@@ -429,7 +443,7 @@ export function mount( element, settings, runtime, spec ) {
 			// The library throws RangeError/TypeError on values it can't use
 			// (e.g. limits set beyond its range); formatting non-finite
 			// results throws too.
-			showError();
+			showError( spec.error ? spec.error( values() ) : '' );
 		}
 	};
 

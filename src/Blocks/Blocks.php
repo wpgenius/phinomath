@@ -108,7 +108,7 @@ class Blocks extends Api {
 				'description' => $definition['description'],
 				'fields'      => array_map(
 					static function ( $field ) {
-						return array_intersect_key( $field, array_flip( array( 'label', 'unit', 'min', 'max', 'step', 'default' ) ) );
+						return array_intersect_key( $field, array_flip( array( 'label', 'unit', 'min', 'max', 'step', 'default', 'options' ) ) );
 					},
 					Renderer::site_fields( $type, $definition )
 				),

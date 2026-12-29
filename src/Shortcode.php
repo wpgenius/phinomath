@@ -5,11 +5,12 @@
  *     [phinomath type="sip"]
  *     [phinomath type="emi" principal="2500000" years="15" years_max="25"]
  *
- * type: sip, lumpsum, swp, goal or emi.
+ * type: a folder name in src/calculators/, e.g. sip, emi or fd.
  * Any field of that calculator can be set: `<field>` for its starting value,
  * `<field>_min`, `<field>_max` and `<field>_step` for its limits. Field names
  * are case-insensitive (WordPress lowercases shortcode attributes), e.g.
  * monthlyamount="10000" for the SIP's monthly investment. Values are
+ * numbers, also for a field with a list of choices (payout="3"), and are
  * validated and clamped by the renderer; anything else is ignored.
  *
  * @package WPGenius\Phinomath

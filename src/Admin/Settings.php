@@ -324,7 +324,7 @@ class Settings extends Api {
 
 	/**
 	 * Sanitise a calculator's starting values and limits: only its own fields,
-	 * only numbers, empty boxes dropped. The renderer checks min < max and
+	 * only finite numbers, empty boxes dropped. The renderer checks min < max and
 	 * keeps the starting value within the limits.
 	 *
 	 * @param array<string, mixed> $field Field definition with 'calculator'.
@@ -337,13 +337,14 @@ class Settings extends Api {
 			return array();
 		}
 		$clean = array();
-		foreach ( array_keys( $definition['fields'] ) as $key ) {
+		foreach ( $definition['fields'] as $key => $def ) {
 			if ( ! isset( $value[ $key ] ) || ! is_array( $value[ $key ] ) ) {
 				continue;
 			}
-			foreach ( array( 'default', 'min', 'max', 'step' ) as $prop ) {
+			$props = empty( $def['options'] ) ? array( 'default', 'min', 'max', 'step' ) : array( 'default' );
+			foreach ( $props as $prop ) {
 				$raw = isset( $value[ $key ][ $prop ] ) && is_scalar( $value[ $key ][ $prop ] ) ? trim( (string) $value[ $key ][ $prop ] ) : '';
-				if ( '' !== $raw && is_numeric( $raw ) ) {
+				if ( '' !== $raw && is_numeric( $raw ) && is_finite( (float) $raw ) ) {
 					$clean[ $key ][ $prop ] = (float) $raw;
 				}
 			}
@@ -522,6 +523,11 @@ class Settings extends Api {
 
 		foreach ( $definition['fields'] as $key => $def ) {
 			echo '<tr><th scope="row">' . esc_html( $def['label'] ) . '</th>';
+			if ( ! empty( $def['options'] ) ) {
+				self::render_choice( $def, $name . '[' . $key . '][default]', isset( $value[ $key ]['default'] ) ? (float) $value[ $key ]['default'] : null );
+				echo '</tr>';
+				continue;
+			}
 			foreach ( $columns as $prop => $label ) {
 				$saved = isset( $value[ $key ][ $prop ] ) ? (string) ( 0 + $value[ $key ][ $prop ] ) : '';
 				printf(
@@ -536,5 +542,35 @@ class Settings extends Api {
 			echo '</tr>';
 		}
 		echo '</tbody></table>';
+	}
+
+	/**
+	 * The starting value of a field with a list of choices. It has no limits,
+	 * so its cell spans the other columns.
+	 *
+	 * @param array<string, mixed> $def   Field definition with 'options'.
+	 * @param string               $name  Input name.
+	 * @param float|null           $saved Saved value, null for the built-in one.
+	 * @return void
+	 */
+	private static function render_choice( array $def, $name, $saved ) {
+		$label = sprintf(
+			/* translators: 1: field name, e.g. "Monthly investment"; 2: column, e.g. "Lowest". */
+			__( '%1$s: %2$s', 'phinomath' ),
+			$def['label'],
+			__( 'Starting value', 'phinomath' )
+		);
+		$built_in = '';
+		foreach ( $def['options'] as $option ) {
+			$built_in = $option['value'] === $def['default'] ? $option['label'] : $built_in;
+		}
+
+		printf( '<td colspan="4"><select name="%s" aria-label="%s">', esc_attr( $name ), esc_attr( $label ) );
+		/* translators: %s: the choice used when none is set, e.g. "Quarterly". */
+		printf( '<option value="">%s</option>', esc_html( sprintf( __( 'Built-in: %s', 'phinomath' ), $built_in ) ) );
+		foreach ( $def['options'] as $option ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( (string) ( 0 + $option['value'] ) ), selected( $saved, $option['value'], false ), esc_html( $option['label'] ) );
+		}
+		echo '</select></td>';
 	}
 }

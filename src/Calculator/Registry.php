@@ -17,6 +17,9 @@
  *         'fields'      => array(
  *             // Keys are the library's input names.
  *             'monthlyAmount' => array( 'label' => …, 'unit' => 'money', 'default' => 25000, 'min' => 500, 'max' => 1000000, 'step' => 500 ),
+ *             // A choice from a list instead of a number box and slider. The
+ *             // values are numbers; only its starting value can be changed.
+ *             'compoundingPerYear' => array( 'label' => …, 'default' => 4, 'options' => array( 1 => __( 'Yearly', 'phinomath' ), 4 => __( 'Quarterly', 'phinomath' ) ) ),
  *         ),
  *         'results'     => array(
  *             'total' => array( 'label' => …, 'words' => true, 'highlight' => true ),
@@ -35,7 +38,8 @@
  *         'messages'    => array( 'depleted' => __( 'The money runs out in year {year}.', 'phinomath' ) ),
  *     )
  *
- * Units: money, percent, years, months, number.
+ * Units: money, percent, years, months, number (a field with options gets
+ * the unit choice). Result formats: money (default), number, percent, text.
  *
  * @package WPGenius\Phinomath
  */
@@ -134,7 +138,17 @@ class Registry {
 		$fields = array();
 		foreach ( isset( $definition['fields'] ) ? (array) $definition['fields'] : array() as $key => $field ) {
 			$field = (array) $field;
-			if ( ! preg_match( '/^[A-Za-z][A-Za-z0-9_]*$/', (string) $key ) || ! isset( $field['min'], $field['max'] ) ) {
+			if ( ! preg_match( '/^[A-Za-z][A-Za-z0-9_]*$/', (string) $key ) ) {
+				continue;
+			}
+			if ( isset( $field['options'] ) ) {
+				$choice = self::normalize_choice( $key, $field );
+				if ( null !== $choice ) {
+					$fields[ $key ] = $choice;
+				}
+				continue;
+			}
+			if ( ! isset( $field['min'], $field['max'] ) ) {
 				continue;
 			}
 			$min  = (float) $field['min'];
@@ -162,7 +176,7 @@ class Registry {
 				'label'     => isset( $result['label'] ) ? (string) $result['label'] : (string) $key,
 				'words'     => ! empty( $result['words'] ),
 				'highlight' => ! empty( $result['highlight'] ),
-				'format'    => isset( $result['format'] ) && in_array( $result['format'], array( 'money', 'number', 'text' ), true ) ? $result['format'] : 'money',
+				'format'    => isset( $result['format'] ) && in_array( $result['format'], array( 'money', 'number', 'percent', 'text' ), true ) ? $result['format'] : 'money',
 			);
 		}
 
@@ -184,6 +198,41 @@ class Registry {
 				'columns' => isset( $table['columns'] ) ? array_map( 'strval', (array) $table['columns'] ) : array(),
 			),
 			'messages'    => isset( $definition['messages'] ) ? array_map( 'strval', (array) $definition['messages'] ) : array(),
+		);
+	}
+
+	/**
+	 * A field with a list of choices. Its limits are its lowest and highest
+	 * value, so code that only knows numbers can treat it as one.
+	 *
+	 * @param string               $key   Field key.
+	 * @param array<string, mixed> $field Raw field with 'options' (number => label).
+	 * @return array<string, mixed>|null Null without at least two numeric options.
+	 */
+	private static function normalize_choice( $key, array $field ) {
+		$options = array();
+		foreach ( (array) $field['options'] as $value => $label ) {
+			if ( is_numeric( $value ) ) {
+				$options[] = array(
+					'value' => (float) $value,
+					'label' => (string) $label,
+				);
+			}
+		}
+		if ( count( $options ) < 2 ) {
+			return null;
+		}
+		$values  = array_column( $options, 'value' );
+		$default = isset( $field['default'] ) ? (float) $field['default'] : $values[0];
+
+		return array(
+			'label'   => isset( $field['label'] ) ? (string) $field['label'] : $key,
+			'unit'    => 'choice',
+			'min'     => min( $values ),
+			'max'     => max( $values ),
+			'step'    => 1.0,
+			'default' => in_array( $default, $values, true ) ? $default : $values[0],
+			'options' => $options,
 		);
 	}
 }

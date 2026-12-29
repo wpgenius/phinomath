@@ -3,7 +3,7 @@
 Formulas, number formatting and amounts in words for Phinomath.
 
 Source: https://github.com/wpgenius/financial-calculators-js
-Version: 1.2.0
+Version: 1.3.0
 License: MIT
 
 `financial-calculators.esm.js` is the unmodified ES module build from that

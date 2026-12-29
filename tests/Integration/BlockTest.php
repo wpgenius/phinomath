@@ -25,7 +25,7 @@ class BlockTest extends \WP_UnitTestCase {
 
 		$this->assertNotNull( $block );
 		$names = wp_list_pluck( $block->get_variations(), 'name' );
-		foreach ( array( 'sip', 'lumpsum', 'swp', 'goal', 'emi' ) as $type ) {
+		foreach ( array( 'sip', 'step-up-sip', 'lumpsum', 'swp', 'goal', 'retirement', 'emi', 'fd', 'rd', 'ppf', 'cagr' ) as $type ) {
 			$this->assertContains( $type, $names );
 		}
 	}

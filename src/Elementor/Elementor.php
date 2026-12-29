@@ -33,11 +33,17 @@ class Elementor {
 	 * Calculator type => widget class.
 	 */
 	const WIDGETS = array(
-		'sip'     => Widgets\Sip::class,
-		'lumpsum' => Widgets\Lumpsum::class,
-		'swp'     => Widgets\Swp::class,
-		'goal'    => Widgets\Goal::class,
-		'emi'     => Widgets\Emi::class,
+		'sip'         => Widgets\Sip::class,
+		'step-up-sip' => Widgets\StepUpSip::class,
+		'lumpsum'     => Widgets\Lumpsum::class,
+		'swp'         => Widgets\Swp::class,
+		'goal'        => Widgets\Goal::class,
+		'retirement'  => Widgets\Retirement::class,
+		'emi'         => Widgets\Emi::class,
+		'fd'          => Widgets\Fd::class,
+		'rd'          => Widgets\Rd::class,
+		'ppf'         => Widgets\Ppf::class,
+		'cagr'        => Widgets\Cagr::class,
 	);
 
 	/**

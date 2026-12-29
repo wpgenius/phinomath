@@ -11,13 +11,12 @@
 [![Active installs](https://img.shields.io/wordpress/plugin/installs/phinomath)](https://wordpress.org/plugins/phinomath/)
 [![Built with WP Repo Standard](https://img.shields.io/badge/Built_with-WP_Repo_Standard-3858e9)](https://github.com/wpgenius/wp-repo-standard)
 
-SIP, lump sum, SWP, goal and EMI calculators with live results and charts. A visitor
+SIP, step-up SIP, lump sum, SWP, goal, retirement, EMI, FD, RD, PPF and CAGR calculators with live results and charts. A visitor
 fills in a short form, and the result appears as an animated chart.
 
-**Status:** early development, built from
+Built from
 [wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate).
-Work is planned in [milestones](https://github.com/wpgenius/phinomath/milestones): v1.1.0 brings
-the calculators as a block and a shortcode. Formulas come from
+Work is planned in [milestones](https://github.com/wpgenius/phinomath/milestones). Formulas come from
 [financial-calculators-js](https://github.com/wpgenius/financial-calculators-js).
 
 - Slug and text domain: `phinomath`

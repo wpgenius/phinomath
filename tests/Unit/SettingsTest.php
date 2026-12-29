@@ -130,8 +130,35 @@ class SettingsTest extends TestCase {
 		Functions\when( 'apply_filters' )->returnArg( 2 );
 
 		$fields = Settings::flat_fields();
-		foreach ( array( 'sip', 'lumpsum', 'swp', 'goal', 'emi' ) as $type ) {
+		foreach ( array( 'sip', 'step-up-sip', 'lumpsum', 'swp', 'goal', 'retirement', 'emi', 'fd', 'rd', 'ppf', 'cagr' ) as $type ) {
 			$this->assertSame( 'limits', $fields[ 'limits_' . $type ]['type'] );
 		}
+	}
+
+	public function test_limits_drop_infinite_numbers_and_the_limits_of_a_choice() {
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+
+		$this->assertSame(
+			array(
+				'years'  => array( 'min' => 2.0 ),
+				'payout' => array( 'default' => 3.0 ),
+			),
+			Settings::sanitize_limits(
+				array(
+					'type'       => 'limits',
+					'calculator' => 'fd',
+				),
+				array(
+					'years'  => array(
+						'min' => '2',
+						'max' => '1e999',
+					),
+					'payout' => array(
+						'default' => '3',
+						'max'     => '1',
+					),
+				)
+			)
+		);
 	}
 }

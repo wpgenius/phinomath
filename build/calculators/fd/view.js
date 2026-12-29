@@ -1,0 +1,1 @@
+(()=>{const t={0:"maturity",1:"monthly",3:"quarterly",12:"yearly"};window.phinomath.register("fd",(e,n,o)=>o.mount(e,n,{calculate:(e,n)=>n.fd({...e,payout:t[e.payout]}),results:t=>({invested:t.invested,payoutAmount:t.payoutAmount||null,returns:t.returns,total:t.total}),chart:t=>({type:"line",points:t.series,series:["invested","total"]})}))})();

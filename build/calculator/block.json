@@ -5,13 +5,15 @@
   "title": "Phinomath Calculator",
   "category": "widgets",
   "icon": "calculator",
-  "description": "A financial calculator with an animated chart: SIP, lump sum, SWP, goal or EMI.",
+  "description": "A financial calculator with an animated chart: SIP, EMI, FD, PPF, retirement and more.",
   "keywords": [
     "calculator",
     "sip",
     "emi",
     "investment",
-    "loan"
+    "loan",
+    "deposit",
+    "retirement"
   ],
   "textdomain": "phinomath",
   "attributes": {

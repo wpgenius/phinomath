@@ -8,7 +8,7 @@ Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block, an Elementor widget or a shortcode.
+SIP, EMI, FD, PPF, retirement and other financial calculators with live results and charts, as a block, Elementor widget or shortcode.
 
 == Description ==
 
@@ -17,20 +17,30 @@ Phinomath adds financial calculators to your site. Visitors move a slider or typ
 = Calculators =
 
 * **SIP**: what a monthly investment grows to.
+* **Step-up SIP**: the same, when the monthly investment is raised every year.
 * **Lump sum**: what a one-time investment grows to.
 * **SWP**: what is left after fixed monthly withdrawals, and when the money runs out.
 * **Goal**: the monthly investment needed to reach a goal, after inflation.
+* **Retirement**: the savings you need to retire, and the monthly investment to get there.
 * **EMI**: the monthly instalment of a loan, with a yearly repayment schedule.
+* **Fixed deposit (FD)**: interest and maturity value, with the interest kept or paid out.
+* **Recurring deposit (RD)**: what a fixed monthly deposit grows to.
+* **PPF**: what yearly deposits grow to in 15 years or more, with a yearly table.
+* **CAGR**: the yearly growth rate between a start and an end value.
 
 = Add a calculator =
 
 * **Block**: add the "Phinomath Calculator" block, or one of its variations (SIP calculator, EMI calculator, …), and pick the calculator. Its sidebar sets each field's starting value and limits for that block.
 * **Elementor**: drag a calculator from the Phinomath category in Elementor's panel. Each calculator is its own widget, with starting values and limits, colours and typography.
-* **Shortcode**: `[phinomath type="sip"]`. Types: `sip`, `lumpsum`, `swp`, `goal`, `emi`.
+* **Shortcode**: `[phinomath type="sip"]`. Types: `sip`, `step-up-sip`, `lumpsum`, `swp`, `goal`, `retirement`, `emi`, `fd`, `rd`, `ppf`, `cagr`.
 
 Set a field's starting value or limits in the shortcode with the field name, plus `_min`, `_max` or `_step` for its limits:
 
 `[phinomath type="emi" principal="2500000" years="15" years_max="25"]`
+
+The fixed deposit has two lists, set by number. `compoundingperyear` is how often interest is added in a year: 1, 2, 4 or 12. `payout` is the months between two interest payouts: 1, 3 or 12, or 0 for at maturity. The PPF's `years` is 15, 20, 25 and so on, up to 50:
+
+`[phinomath type="fd" amount="500000" payout="3"]`
 
 Several calculators can be placed on one page.
 
@@ -99,7 +109,7 @@ All text, including amounts in words and the short units on the chart (K, L, Cr,
 
 All bundled code is GPL-compatible, loaded from your own site (no CDN), with its readable source in the plugin:
 
-* [financial-calculators](https://github.com/wpgenius/financial-calculators-js) 1.2.0 (MIT): formulas, number formatting and amounts in words. Source in `src/vendor/financial-calculators/`.
+* [financial-calculators](https://github.com/wpgenius/financial-calculators-js) 1.3.0 (MIT): formulas, number formatting and amounts in words. Source in `src/vendor/financial-calculators/`.
 * [Chart.js](https://github.com/chartjs/Chart.js) 4.6 (MIT): the charts. Bundled, minified, in `build/runtime/index.js`.
 
 Their licence notices are in `THIRD-PARTY-NOTICES.txt`.
