@@ -158,4 +158,42 @@ class CalculatorRendererTest extends TestCase {
 		$this->assertStringContainsString( '--phinomath-accent-2: #123456', Renderer::render( 'demo' ) );
 		$this->assertStringContainsString( 'value="7000"', Renderer::render( 'demo', array( 'fields' => array( 'amount' => array( 'default' => 7000 ) ) ) ) );
 	}
+
+	public function test_numbers_too_large_to_store_are_ignored() {
+		$fields = Renderer::fields(
+			self::FIELDS,
+			array(
+				'amount' => array(
+					'max'     => INF,
+					'default' => '1e999',
+				),
+			)
+		);
+
+		$this->assertSame( 100000.0, $fields['amount']['max'] );
+		$this->assertSame( 25000.0, $fields['amount']['default'] );
+	}
+
+	public function test_a_choice_is_a_list_and_takes_only_its_own_values() {
+		Functions\when( 'wp_script_is' )->justReturn( true );
+		Functions\when( 'wp_style_is' )->justReturn( false );
+		Functions\when( 'wp_enqueue_script' )->justReturn( null );
+
+		$html = Renderer::render( 'fd', array( 'fields' => array( 'payout' => array( 'default' => '3' ) ) ) );
+		$this->assertStringContainsString( '<select class="phinomath-field__select"', $html );
+		$this->assertStringContainsString( '<option value="3" selected="selected">', $html );
+		$this->assertStringContainsString( '<option value="4" selected="selected">', $html, 'Compounding keeps its own default.' );
+
+		$fields = Renderer::fields(
+			Registry::get( 'fd' )['fields'],
+			array(
+				'payout' => array(
+					'default' => 5,
+					'min'     => 3,
+				),
+			)
+		);
+		$this->assertSame( 0.0, $fields['payout']['default'] );
+		$this->assertSame( 0.0, $fields['payout']['min'] );
+	}
 }

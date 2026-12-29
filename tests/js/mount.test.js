@@ -423,3 +423,68 @@ describe( 'separate table', () => {
 		expect( chart.data.datasets[ 0 ].data ).toEqual( [ 1, 2 ] );
 	} );
 } );
+
+describe( 'choices, percentages and hidden results', () => {
+	const fdMarkup = () => {
+		const element = document.createElement( 'div' );
+		element.className = 'phinomath-calculator';
+		element.id = 'choice';
+		element.innerHTML = `
+			<div class="phinomath-field phinomath-field--choice" data-field="payout">
+				<select class="phinomath-field__select" data-default="0"><option value="0" selected>At maturity</option><option value="3">Quarterly</option></select>
+			</div>
+			<div class="phinomath-result" data-result="each" data-format="money"><dt class="phinomath-result__label">Each</dt><dd class="phinomath-result__value"></dd></div>
+			<div class="phinomath-result" data-result="rate" data-format="percent"><dt class="phinomath-result__label">Rate</dt><dd class="phinomath-result__value"></dd></div>
+			<p class="phinomath-message" hidden></p>`;
+		document.body.appendChild( element );
+		return element;
+	};
+	const settings = {
+		fields: { payout: { min: 0, max: 3, step: 1, default: 0 } },
+	};
+
+	it( 'calculates again when a choice changes, and hides a null result', () => {
+		const element = fdMarkup();
+		mount(
+			element,
+			settings,
+			{ calc, Chart: FakeChart },
+			{
+				calculate: ( values ) => values,
+				results: ( { payout } ) => ( {
+					each: payout ? payout * 100 : null,
+					rate: -12.9449,
+				} ),
+			}
+		);
+		const each = element.querySelector( '[data-result="each"]' );
+		expect( each.hidden ).toBe( true );
+		expect( text( element, 'rate' ) ).toBe( '-12.94%' );
+
+		const select = element.querySelector( 'select' );
+		select.value = '3';
+		select.dispatchEvent( new Event( 'input' ) );
+		select.dispatchEvent( new Event( 'change' ) );
+		vi.advanceTimersByTime( 50 );
+		expect( each.hidden ).toBe( false );
+		expect( text( element, 'each' ) ).toBe( '₹300' );
+	} );
+
+	it( 'shows the calculator’s own error', () => {
+		const element = fdMarkup();
+		mount(
+			element,
+			settings,
+			{ calc, Chart: FakeChart },
+			{
+				calculate: () => {
+					throw new RangeError( 'no' );
+				},
+				error: () => 'Check the ages.',
+			}
+		);
+		expect(
+			element.querySelector( '.phinomath-message' ).textContent
+		).toBe( 'Check the ages.' );
+	} );
+} );

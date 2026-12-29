@@ -94,4 +94,15 @@ class ElementorTest extends TestCase {
 		$this->assertSame( '30', $widget->controls['field_years_max']['placeholder'] );
 		$this->assertSame( 'template', $widget->controls['colour_accent']['render_type'], 'The chart is redrawn in the new colour.' );
 	}
+
+	public function test_a_choice_is_one_list_without_limits() {
+		Functions\when( 'get_option' )->justReturn( array() );
+		$widget   = new \WPGenius\Phinomath\Elementor\Widgets\Fd();
+		$register = new \ReflectionMethod( $widget, 'register_controls' );
+		$register->setAccessible( true );
+		$register->invoke( $widget );
+
+		$this->assertSame( array( '', 0, 1, 3, 12 ), array_keys( $widget->controls['field_payout_default']['options'] ) );
+		$this->assertArrayNotHasKey( 'field_payout_max', $widget->controls );
+	}
 }

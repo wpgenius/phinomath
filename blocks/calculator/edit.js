@@ -100,6 +100,60 @@ export default function Edit( { attributes, setAttributes } ) {
 		/>
 	);
 
+	const choiceInput = ( key, field ) => (
+		<SelectControl
+			label={ __( 'Starting value', 'phinomath' ) }
+			value={ String( fields?.[ key ]?.default ?? '' ) }
+			options={ [
+				{
+					label: __( 'The calculator’s own value', 'phinomath' ),
+					value: '',
+				},
+				...field.options.map( ( option ) => ( {
+					label: option.label,
+					value: String( option.value ),
+				} ) ),
+			] }
+			onChange={ ( raw ) =>
+				setAttributes( {
+					fields: setFieldValue( fields, key, 'default', raw ),
+				} )
+			}
+			__nextHasNoMarginBottom
+			__next40pxDefaultSize
+		/>
+	);
+
+	const numberInputs = ( key, field ) => (
+		<>
+			<p className="description">
+				{ __(
+					'Leave a box empty to use the calculator’s own value.',
+					'phinomath'
+				) }
+			</p>
+			{ numberInput(
+				key,
+				'default',
+				__( 'Starting value', 'phinomath' ),
+				field
+			) }
+			{ numberInput(
+				key,
+				'min',
+				__( 'Lowest value', 'phinomath' ),
+				field
+			) }
+			{ numberInput(
+				key,
+				'max',
+				__( 'Highest value', 'phinomath' ),
+				field
+			) }
+			{ numberInput( key, 'step', __( 'Step', 'phinomath' ), field ) }
+		</>
+	);
+
 	return (
 		<>
 			<InspectorControls>
@@ -119,36 +173,9 @@ export default function Edit( { attributes, setAttributes } ) {
 								title={ field.label }
 								initialOpen={ false }
 							>
-								<p className="description">
-									{ __(
-										'Leave a box empty to use the calculator’s own value.',
-										'phinomath'
-									) }
-								</p>
-								{ numberInput(
-									key,
-									'default',
-									__( 'Starting value', 'phinomath' ),
-									field
-								) }
-								{ numberInput(
-									key,
-									'min',
-									__( 'Lowest value', 'phinomath' ),
-									field
-								) }
-								{ numberInput(
-									key,
-									'max',
-									__( 'Highest value', 'phinomath' ),
-									field
-								) }
-								{ numberInput(
-									key,
-									'step',
-									__( 'Step', 'phinomath' ),
-									field
-								) }
+								{ field.options
+									? choiceInput( key, field )
+									: numberInputs( key, field ) }
 							</PanelBody>
 						)
 					) }

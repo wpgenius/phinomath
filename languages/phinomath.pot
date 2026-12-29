@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Phinomath – Financial Calculators 1.1.11\n"
+"Project-Id-Version: Phinomath – Financial Calculators 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/phinomath\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T10:50:03+00:00\n"
+"POT-Creation-Date: 2026-12-29T19:41:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: phinomath\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: phinomath.php:5
-msgid "SIP, lump sum, SWP, goal and EMI calculators with live results and charts. Add them with a block, an Elementor widget or a shortcode."
+msgid "SIP, EMI, FD, PPF, retirement and other financial calculators with live results and charts, as a block, Elementor widget or shortcode."
 msgstr ""
 
 #. Author of the plugin
@@ -88,12 +88,12 @@ msgid "Show results in words too, e.g. \"Two Lakh Fifty Thousand\" or \"Two Hund
 msgstr ""
 
 #: src/Admin/Settings.php:88
-#: src/Elementor/Widget.php:198
+#: src/Elementor/Widget.php:227
 msgid "Colours"
 msgstr ""
 
 #: src/Admin/Settings.php:92
-#: src/Elementor/Widget.php:203
+#: src/Elementor/Widget.php:232
 msgid "Main colour"
 msgstr ""
 
@@ -102,7 +102,7 @@ msgid "Highlighted result, sliders and the first chart series."
 msgstr ""
 
 #: src/Admin/Settings.php:98
-#: src/Elementor/Widget.php:204
+#: src/Elementor/Widget.php:233
 msgid "Second colour"
 msgstr ""
 
@@ -151,42 +151,51 @@ msgstr ""
 
 #: src/Admin/Settings.php:192
 #: src/Admin/Settings.php:193
-#: src/Elementor/Elementor.php:63
+#: src/Elementor/Elementor.php:69
 msgid "Phinomath"
 msgstr ""
 
-#: src/Admin/Settings.php:491
+#: src/Admin/Settings.php:492
 msgid "You can use:"
 msgstr ""
 
-#: src/Admin/Settings.php:511
+#: src/Admin/Settings.php:512
+#: src/Admin/Settings.php:561
 #: src/Elementor/Widget.php:156
+#: src/Elementor/Widget.php:207
 #: build/calculator/index.js:1
 msgid "Starting value"
 msgstr ""
 
-#: src/Admin/Settings.php:512
+#: src/Admin/Settings.php:513
 msgid "Lowest"
 msgstr ""
 
-#: src/Admin/Settings.php:513
+#: src/Admin/Settings.php:514
 msgid "Highest"
 msgstr ""
 
-#: src/Admin/Settings.php:514
+#: src/Admin/Settings.php:515
 #: src/Elementor/Widget.php:159
 #: build/calculator/index.js:1
 msgid "Step"
 msgstr ""
 
-#: src/Admin/Settings.php:517
+#: src/Admin/Settings.php:518
 msgid "Field"
 msgstr ""
 
 #. translators: 1: field name, e.g. "Monthly investment"; 2: column, e.g. "Lowest".
-#: src/Admin/Settings.php:533
+#: src/Admin/Settings.php:539
+#: src/Admin/Settings.php:559
 #, php-format
 msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: the choice used when none is set, e.g. "Quarterly".
+#: src/Admin/Settings.php:570
+#, php-format
+msgid "Built-in: %s"
 msgstr ""
 
 #: src/Calculator/Renderer.php:66
@@ -197,25 +206,25 @@ msgstr ""
 msgid "Please check the values entered."
 msgstr ""
 
-#: src/Calculator/Renderer.php:265
+#: src/Calculator/Renderer.php:280
 msgctxt "years, short unit after a number"
 msgid "yr"
 msgstr ""
 
-#: src/Calculator/Renderer.php:266
+#: src/Calculator/Renderer.php:281
 msgid "years"
 msgstr ""
 
-#: src/Calculator/Renderer.php:269
+#: src/Calculator/Renderer.php:284
 msgctxt "months, short unit after a number"
 msgid "mo"
 msgstr ""
 
-#: src/Calculator/Renderer.php:270
+#: src/Calculator/Renderer.php:285
 msgid "months"
 msgstr ""
 
-#: src/Calculator/Renderer.php:337
+#: src/Calculator/Renderer.php:373
 msgid "Show the values as a table"
 msgstr ""
 
@@ -471,6 +480,53 @@ msgctxt "short for trillion, after a number"
 msgid "T"
 msgstr ""
 
+#: src/calculators/cagr/definition.php:13
+msgid "CAGR calculator"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:14
+msgid "The yearly growth rate (CAGR) of an investment, from its start and end value."
+msgstr ""
+
+#: src/calculators/cagr/definition.php:17
+msgid "Value at the start"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:25
+msgid "Value at the end"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:33
+#: src/calculators/fd/definition.php:36
+#: src/calculators/lumpsum/definition.php:35
+#: src/calculators/ppf/definition.php:43
+#: src/calculators/rd/definition.php:34
+#: src/calculators/sip/definition.php:34
+#: src/calculators/step-up-sip/definition.php:41
+#: src/calculators/swp/definition.php:44
+msgid "Time period"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:43
+msgid "Gain or loss"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:46
+msgid "Total return"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:50
+msgid "Yearly growth rate (CAGR)"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:56
+msgid "Value of the investment by year, at a steady growth rate"
+msgstr ""
+
+#: src/calculators/cagr/definition.php:58
+msgid "Value"
+msgstr ""
+
 #: src/calculators/emi/definition.php:16
 msgid "EMI calculator"
 msgstr ""
@@ -484,6 +540,9 @@ msgid "Loan amount"
 msgstr ""
 
 #: src/calculators/emi/definition.php:28
+#: src/calculators/fd/definition.php:28
+#: src/calculators/ppf/definition.php:35
+#: src/calculators/rd/definition.php:26
 msgid "Interest rate (per year)"
 msgstr ""
 
@@ -500,6 +559,9 @@ msgid "Principal amount"
 msgstr ""
 
 #: src/calculators/emi/definition.php:54
+#: src/calculators/fd/definition.php:73
+#: src/calculators/ppf/definition.php:54
+#: src/calculators/rd/definition.php:48
 msgid "Total interest"
 msgstr ""
 
@@ -516,6 +578,7 @@ msgid "Principal"
 msgstr ""
 
 #: src/calculators/emi/definition.php:66
+#: src/calculators/ppf/definition.php:74
 msgid "Interest"
 msgstr ""
 
@@ -532,7 +595,66 @@ msgid "Interest paid"
 msgstr ""
 
 #: src/calculators/emi/definition.php:74
+#: src/calculators/ppf/definition.php:75
 msgid "Balance"
+msgstr ""
+
+#: src/calculators/fd/definition.php:16
+msgid "Fixed deposit (FD) calculator"
+msgstr ""
+
+#: src/calculators/fd/definition.php:17
+msgid "The interest and maturity value of a fixed deposit."
+msgstr ""
+
+#: src/calculators/fd/definition.php:20
+#: src/calculators/fd/definition.php:66
+#: src/calculators/fd/definition.php:85
+msgid "Deposit amount"
+msgstr ""
+
+#: src/calculators/fd/definition.php:44
+msgid "Interest is added"
+msgstr ""
+
+#: src/calculators/fd/definition.php:47
+#: src/calculators/fd/definition.php:58
+msgid "Every month"
+msgstr ""
+
+#: src/calculators/fd/definition.php:48
+#: src/calculators/fd/definition.php:59
+msgid "Every quarter"
+msgstr ""
+
+#: src/calculators/fd/definition.php:49
+msgid "Every half year"
+msgstr ""
+
+#: src/calculators/fd/definition.php:50
+#: src/calculators/fd/definition.php:60
+msgid "Every year"
+msgstr ""
+
+#: src/calculators/fd/definition.php:54
+msgid "Interest is paid out"
+msgstr ""
+
+#: src/calculators/fd/definition.php:57
+msgid "At maturity"
+msgstr ""
+
+#: src/calculators/fd/definition.php:70
+msgid "Interest in each payout"
+msgstr ""
+
+#: src/calculators/fd/definition.php:77
+#: src/calculators/fd/definition.php:86
+msgid "Deposit and interest"
+msgstr ""
+
+#: src/calculators/fd/definition.php:83
+msgid "Deposit and total value by year"
 msgstr ""
 
 #: src/calculators/goal/definition.php:15
@@ -548,16 +670,19 @@ msgid "Cost of the goal today"
 msgstr ""
 
 #: src/calculators/goal/definition.php:27
+#: src/calculators/retirement/definition.php:50
 msgid "Savings already put aside"
 msgstr ""
 
 #: src/calculators/goal/definition.php:35
+#: src/calculators/retirement/definition.php:58
 msgid "Inflation (per year)"
 msgstr ""
 
 #: src/calculators/goal/definition.php:43
 #: src/calculators/lumpsum/definition.php:27
 #: src/calculators/sip/definition.php:26
+#: src/calculators/step-up-sip/definition.php:33
 #: src/calculators/swp/definition.php:36
 msgid "Expected return rate (per year)"
 msgstr ""
@@ -575,10 +700,12 @@ msgid "Cost of the goal in that year"
 msgstr ""
 
 #: src/calculators/goal/definition.php:69
+#: src/calculators/retirement/definition.php:91
 msgid "Your savings will grow to"
 msgstr ""
 
 #: src/calculators/goal/definition.php:72
+#: src/calculators/retirement/definition.php:94
 msgid "Invest every month"
 msgstr ""
 
@@ -610,21 +737,18 @@ msgstr ""
 msgid "Investment amount"
 msgstr ""
 
-#: src/calculators/lumpsum/definition.php:35
-#: src/calculators/sip/definition.php:34
-#: src/calculators/swp/definition.php:44
-msgid "Time period"
-msgstr ""
-
 #: src/calculators/lumpsum/definition.php:45
 #: src/calculators/lumpsum/definition.php:61
 #: src/calculators/sip/definition.php:44
 #: src/calculators/sip/definition.php:60
+#: src/calculators/step-up-sip/definition.php:51
+#: src/calculators/step-up-sip/definition.php:70
 msgid "Amount invested"
 msgstr ""
 
 #: src/calculators/lumpsum/definition.php:49
 #: src/calculators/sip/definition.php:48
+#: src/calculators/step-up-sip/definition.php:55
 msgid "Estimated returns"
 msgstr ""
 
@@ -632,12 +756,128 @@ msgstr ""
 #: src/calculators/lumpsum/definition.php:62
 #: src/calculators/sip/definition.php:52
 #: src/calculators/sip/definition.php:61
+#: src/calculators/step-up-sip/definition.php:62
+#: src/calculators/step-up-sip/definition.php:71
 msgid "Total value"
 msgstr ""
 
 #: src/calculators/lumpsum/definition.php:59
 #: src/calculators/sip/definition.php:58
+#: src/calculators/step-up-sip/definition.php:68
 msgid "Amount invested and total value by year"
+msgstr ""
+
+#. translators: %d: number of years, 15 or more.
+#: src/calculators/ppf/definition.php:18
+#, php-format
+msgid "%d years"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:23
+msgid "PPF calculator"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:24
+msgid "What yearly deposits in a Public Provident Fund grow to."
+msgstr ""
+
+#: src/calculators/ppf/definition.php:27
+msgid "Yearly deposit"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:50
+#: src/calculators/ppf/definition.php:66
+#: src/calculators/rd/definition.php:44
+#: src/calculators/rd/definition.php:60
+msgid "Total deposits"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:58
+#: src/calculators/ppf/definition.php:67
+#: src/calculators/rd/definition.php:52
+#: src/calculators/rd/definition.php:61
+msgid "Maturity value"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:64
+#: src/calculators/rd/definition.php:58
+msgid "Total deposits and maturity value by year"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:71
+msgid "Yearly deposits, interest and balance"
+msgstr ""
+
+#: src/calculators/ppf/definition.php:73
+msgid "Deposit"
+msgstr ""
+
+#: src/calculators/rd/definition.php:14
+msgid "Recurring deposit (RD) calculator"
+msgstr ""
+
+#: src/calculators/rd/definition.php:15
+msgid "What a fixed monthly deposit grows to, with interest compounded every quarter."
+msgstr ""
+
+#: src/calculators/rd/definition.php:18
+msgid "Monthly deposit"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:14
+msgid "Retirement calculator"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:15
+msgid "The savings you need to retire, and the monthly investment to get there."
+msgstr ""
+
+#: src/calculators/retirement/definition.php:18
+msgid "Your age today"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:26
+msgid "Age when you retire"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:34
+msgid "Plan until age"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:42
+msgid "Monthly expenses today"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:66
+msgid "Return rate before retirement (per year)"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:74
+msgid "Return rate after retirement (per year)"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:84
+msgid "Monthly expenses when you retire"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:87
+msgid "Savings needed when you retire"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:100
+msgid "Your savings by year, before and after you retire"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:102
+msgid "Savings"
+msgstr ""
+
+#: src/calculators/retirement/definition.php:106
+msgid "Your savings already cover your retirement. No monthly investment is needed."
+msgstr ""
+
+#: src/calculators/retirement/definition.php:107
+msgid "Check the ages: you must retire after your age today, and plan until an age after that."
 msgstr ""
 
 #: src/calculators/sip/definition.php:14
@@ -650,6 +890,26 @@ msgstr ""
 
 #: src/calculators/sip/definition.php:18
 msgid "Monthly investment"
+msgstr ""
+
+#: src/calculators/step-up-sip/definition.php:13
+msgid "Step-up SIP calculator"
+msgstr ""
+
+#: src/calculators/step-up-sip/definition.php:14
+msgid "What a monthly investment grows to when you raise it every year."
+msgstr ""
+
+#: src/calculators/step-up-sip/definition.php:17
+msgid "Monthly investment to start with"
+msgstr ""
+
+#: src/calculators/step-up-sip/definition.php:25
+msgid "Yearly increase in the investment"
+msgstr ""
+
+#: src/calculators/step-up-sip/definition.php:59
+msgid "Monthly investment in the last year"
 msgstr ""
 
 #: src/calculators/swp/definition.php:16
@@ -701,51 +961,56 @@ msgstr ""
 msgid "Highest value"
 msgstr ""
 
-#: src/Elementor/Widget.php:178
+#: src/Elementor/Widget.php:184
 #: build/calculator/index.js:1
 msgid "Leave a box empty to use the calculator’s own value."
 msgstr ""
 
-#: src/Elementor/Widget.php:205
+#: src/Elementor/Widget.php:200
+#: build/calculator/index.js:1
+msgid "The calculator’s own value"
+msgstr ""
+
+#: src/Elementor/Widget.php:234
 msgid "Text"
 msgstr ""
 
-#: src/Elementor/Widget.php:206
+#: src/Elementor/Widget.php:235
 msgid "Secondary text"
 msgstr ""
 
-#: src/Elementor/Widget.php:207
+#: src/Elementor/Widget.php:236
 msgid "Background"
 msgstr ""
 
-#: src/Elementor/Widget.php:208
+#: src/Elementor/Widget.php:237
 msgid "Border"
 msgstr ""
 
-#: src/Elementor/Widget.php:236
+#: src/Elementor/Widget.php:265
 msgid "Typography"
 msgstr ""
 
-#: src/Elementor/Widget.php:241
+#: src/Elementor/Widget.php:270
 msgid "Input labels"
 msgstr ""
 
-#: src/Elementor/Widget.php:242
+#: src/Elementor/Widget.php:271
 msgid "Result labels"
 msgstr ""
 
-#: src/Elementor/Widget.php:243
+#: src/Elementor/Widget.php:272
 msgid "Result values"
 msgstr ""
 
 #. translators: %s: list of calculator types, e.g. "sip, lumpsum, emi".
-#: src/Shortcode.php:110
+#: src/Shortcode.php:111
 #, php-format
 msgid "Phinomath: add a calculator type, e.g. [phinomath type=\"sip\"]. Types: %s."
 msgstr ""
 
 #. translators: 1: the type that was asked for, 2: list of calculator types.
-#: src/Shortcode.php:112
+#: src/Shortcode.php:113
 #, php-format
 msgid "Phinomath: there is no \"%1$s\" calculator. Types: %2$s."
 msgstr ""
@@ -779,7 +1044,7 @@ msgstr ""
 
 #: build/calculator/block.json
 msgctxt "block description"
-msgid "A financial calculator with an animated chart: SIP, lump sum, SWP, goal or EMI."
+msgid "A financial calculator with an animated chart: SIP, EMI, FD, PPF, retirement and more."
 msgstr ""
 
 #: build/calculator/block.json
@@ -805,4 +1070,14 @@ msgstr ""
 #: build/calculator/block.json
 msgctxt "block keyword"
 msgid "loan"
+msgstr ""
+
+#: build/calculator/block.json
+msgctxt "block keyword"
+msgid "deposit"
+msgstr ""
+
+#: build/calculator/block.json
+msgctxt "block keyword"
+msgid "retirement"
 msgstr ""

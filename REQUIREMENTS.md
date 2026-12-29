@@ -16,11 +16,13 @@ or type a value, and the results, amounts in words and chart update at once.
 
 ## Must-have features
 
-- Calculators: SIP, lump sum, SWP, goal and EMI. Each one is a variation of the
+- Calculators: SIP, step-up SIP, lump sum, SWP, goal, retirement, EMI, fixed deposit
+  (FD), recurring deposit (RD), PPF and CAGR. Each one is a variation of the
   Phinomath Calculator block, an Elementor widget and a `[phinomath type="…"]`
   shortcode type, all with the same markup from `src/Calculator/Renderer.php`.
 - Starting value, lowest, highest and step of every field: for the whole site in
-  Settings → Phinomath, and per calculator where it is placed.
+  Settings → Phinomath, and per calculator where it is placed. A field can also be a
+  list of choices, with only a starting value.
 - Settings for currency, digit grouping (Indian or international), amounts in words,
   two colours and the disclaimer.
 - Several calculators on one page, also in content added later (popups, tabs, page

@@ -1,0 +1,1 @@
+(()=>{"use strict";window.phinomath.register("ppf",(e,t,s)=>s.mount(e,t,{calculate:(e,t)=>t.ppf(e),results:e=>({invested:e.invested,returns:e.returns,total:e.total}),chart:e=>({type:"line",points:e.series,series:["invested","total"]}),table:e=>{return{points:(t=e.schedule,(t||[]).map(e=>({...e,month:12*e.year}))),series:["deposit","interest","balance"]};var t}}))})();

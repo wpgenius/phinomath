@@ -181,6 +181,6 @@ class CalculatorRegistryTest extends TestCase {
 	}
 
 	public function test_built_in_calculators_come_in_a_sensible_order() {
-		$this->assertSame( array( 'sip', 'lumpsum', 'swp', 'goal', 'emi' ), array_keys( Registry::all() ) );
+		$this->assertSame( array( 'sip', 'step-up-sip', 'lumpsum', 'swp', 'goal', 'retirement', 'emi', 'fd', 'rd', 'ppf', 'cagr' ), array_keys( Registry::all() ) );
 	}
 }

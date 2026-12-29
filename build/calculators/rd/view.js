@@ -1,0 +1,1 @@
+window.phinomath.register("rd",(e,t,r)=>r.mount(e,t,{calculate:(e,t)=>t.rd({...e,compoundingPerYear:4}),results:e=>({invested:e.invested,returns:e.returns,total:e.total}),chart:e=>({type:"line",points:e.series,series:["invested","total"]})}));

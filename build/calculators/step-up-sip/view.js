@@ -1,0 +1,1 @@
+window.phinomath.register("step-up-sip",(t,e,n)=>n.mount(t,e,{calculate:(t,e)=>e.stepUpSip(t),results:t=>({invested:t.invested,returns:t.returns,finalMonthlyAmount:t.finalMonthlyAmount,total:t.total}),chart:t=>({type:"line",points:t.series,series:["invested","total"]})}));

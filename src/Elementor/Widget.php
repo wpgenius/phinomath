@@ -166,6 +166,11 @@ abstract class Widget extends Widget_Base {
 					'tab'   => Controls_Manager::TAB_CONTENT,
 				)
 			);
+			if ( ! empty( $field['options'] ) ) {
+				$this->choice_control( $key, $field );
+				$this->end_controls_section();
+				continue;
+			}
 			foreach ( $labels as $prop => $label ) {
 				$args = array(
 					'label'       => esc_html( $label ),
@@ -182,6 +187,29 @@ abstract class Widget extends Widget_Base {
 			}
 			$this->end_controls_section();
 		}
+	}
+
+	/**
+	 * The starting value of a field with a list of choices.
+	 *
+	 * @param string               $key   Field key.
+	 * @param array<string, mixed> $field Field with 'options'.
+	 * @return void
+	 */
+	private function choice_control( $key, array $field ) {
+		$options = array( '' => esc_html__( 'The calculator’s own value', 'phinomath' ) );
+		foreach ( $field['options'] as $option ) {
+			$options[ (string) ( 0 + $option['value'] ) ] = esc_html( $option['label'] );
+		}
+		$this->add_control(
+			self::control_name( $key, 'default' ),
+			array(
+				'label'   => esc_html__( 'Starting value', 'phinomath' ),
+				'type'    => Controls_Manager::SELECT,
+				'options' => $options,
+				'default' => '',
+			)
+		);
 	}
 
 	/**

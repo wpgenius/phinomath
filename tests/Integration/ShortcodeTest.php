@@ -21,7 +21,7 @@ class ShortcodeTest extends \WP_UnitTestCase {
 	}
 
 	public function test_each_calculator_renders_and_loads_only_its_own_script() {
-		foreach ( array( 'sip', 'lumpsum', 'swp', 'goal', 'emi' ) as $type ) {
+		foreach ( array( 'sip', 'step-up-sip', 'lumpsum', 'swp', 'goal', 'retirement', 'emi', 'fd', 'rd', 'ppf', 'cagr' ) as $type ) {
 			$html = do_shortcode( '[phinomath type="' . $type . '"]' );
 
 			$this->assertStringContainsString( 'data-phinomath-type="' . $type . '"', $html, $type );

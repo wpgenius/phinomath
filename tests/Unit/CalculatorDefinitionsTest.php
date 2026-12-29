@@ -38,11 +38,17 @@ class CalculatorDefinitionsTest extends TestCase {
 	 */
 	public static function calculators() {
 		return array(
-			'sip'     => array( 'sip', array( 'monthlyAmount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
-			'lumpsum' => array( 'lumpsum', array( 'amount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
-			'swp'     => array( 'swp', array( 'investment', 'monthlyWithdrawal', 'annualRate', 'years' ), array( 'investment', 'totalWithdrawn', 'finalBalance' ) ),
-			'emi'     => array( 'emi', array( 'principal', 'annualRate', 'years' ), array( 'emi', 'principal', 'totalInterest', 'totalPayment' ) ),
-			'goal'    => array( 'goal', array( 'presentCost', 'currentSavings', 'inflationRate', 'annualRate', 'years' ), array( 'targetYear', 'futureCost', 'savingsFutureValue', 'monthlyInvestment' ) ),
+			'sip'         => array( 'sip', array( 'monthlyAmount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
+			'lumpsum'     => array( 'lumpsum', array( 'amount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
+			'swp'         => array( 'swp', array( 'investment', 'monthlyWithdrawal', 'annualRate', 'years' ), array( 'investment', 'totalWithdrawn', 'finalBalance' ) ),
+			'emi'         => array( 'emi', array( 'principal', 'annualRate', 'years' ), array( 'emi', 'principal', 'totalInterest', 'totalPayment' ) ),
+			'step-up-sip' => array( 'step-up-sip', array( 'monthlyAmount', 'stepUpRate', 'annualRate', 'years' ), array( 'invested', 'returns', 'finalMonthlyAmount', 'total' ) ),
+			'retirement'  => array( 'retirement', array( 'currentAge', 'retirementAge', 'lifeExpectancy', 'monthlyExpenses', 'currentSavings', 'inflationRate', 'annualRate', 'retirementRate' ), array( 'expensesAtRetirement', 'corpus', 'savingsFutureValue', 'monthlyInvestment' ) ),
+			'fd'          => array( 'fd', array( 'amount', 'annualRate', 'years', 'compoundingPerYear', 'payout' ), array( 'invested', 'payoutAmount', 'returns', 'total' ) ),
+			'rd'          => array( 'rd', array( 'monthlyAmount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
+			'ppf'         => array( 'ppf', array( 'yearlyAmount', 'annualRate', 'years' ), array( 'invested', 'returns', 'total' ) ),
+			'cagr'        => array( 'cagr', array( 'startValue', 'endValue', 'years' ), array( 'gain', 'totalReturn', 'cagr' ) ),
+			'goal'        => array( 'goal', array( 'presentCost', 'currentSavings', 'inflationRate', 'annualRate', 'years' ), array( 'targetYear', 'futureCost', 'savingsFutureValue', 'monthlyInvestment' ) ),
 		);
 	}
 
@@ -65,6 +71,11 @@ class CalculatorDefinitionsTest extends TestCase {
 		$this->assertNotSame( '', $definition['chart']['label'] );
 
 		foreach ( $definition['fields'] as $key => $field ) {
+			if ( isset( $field['options'] ) ) {
+				$this->assertSame( 'choice', $field['unit'] );
+				$this->assertContains( $field['default'], array_column( $field['options'], 'value' ) );
+				continue;
+			}
 			$this->assertGreaterThanOrEqual( $field['min'], $field['default'], "$key default >= min" );
 			$this->assertLessThanOrEqual( $field['max'], $field['default'], "$key default <= max" );
 		}
