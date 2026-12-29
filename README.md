@@ -9,6 +9,7 @@
 [![WordPress.org](https://img.shields.io/wordpress/plugin/v/phinomath?label=WordPress.org)](https://wordpress.org/plugins/phinomath/)
 [![WordPress tested](https://img.shields.io/wordpress/plugin/tested/phinomath)](https://wordpress.org/plugins/phinomath/)
 [![Active installs](https://img.shields.io/wordpress/plugin/installs/phinomath)](https://wordpress.org/plugins/phinomath/)
+[![Built with WP Repo Standard](https://img.shields.io/badge/Built_with-WP_Repo_Standard-3858e9)](https://github.com/wpgenius/wp-repo-standard)
 
 SIP, lump sum, SWP, goal and EMI calculators with live results and charts. A visitor
 fills in a short form, and the result appears as an animated chart.
@@ -58,6 +59,7 @@ composer install
 |---|---|
 | `composer lint` | PHP syntax check |
 | `composer phpcs` / `composer phpcbf` | WordPress Coding Standards (check / auto-fix) |
+| `composer security` | Every security finding: escaping, input, nonces, prepared SQL (`phpcs-security.xml.dist`). CI checks only the lines a change touches |
 | `composer phpstan` | Static analysis: wrong types, missing methods, unchecked `false`/`WP_Error` (level in `phpstan.neon.dist`) |
 | `composer test` | Unit tests (PHPUnit + Brain Monkey, no WordPress needed) |
 | `npm run env -- start` then `npm run test:integration` | Integration tests in a real WordPress (wp-env, needs Docker): activation, settings and uninstall. `npm run test:integration:multisite` runs them as a network. `npm run env -- stop` when done |
@@ -65,8 +67,12 @@ composer install
 | `npm ci` | Install the JS tools |
 | `npm run build` / `npm start` | Build the blocks into `build/` (once / watch) |
 | `npm run lint` | JS and CSS lint |
+| `bin/presubmit/run.sh` | WordPress.org pre-submission checks in WordPress Playground: Plugin Check, `WP_DEBUG` runs and the name check |
 
 Commit `build/` after changing a block; CI fails if it is out of date.
+
+[`REQUIREMENTS.md`](REQUIREMENTS.md) says what the plugin must do;
+[`AGENTS.md`](AGENTS.md) has the commands, layout and rules for coding agents.
 
 ## How changes ship
 
@@ -79,7 +85,7 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 - **Every PR closes an issue** (you can switch this off: `bin/setup-github.sh --linked-issue off`). The *Linked issue* check fails a PR whose
   description has no `Closes #N`. One request with several changes = one issue per
   change, delivered in one PR.
-- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, unit tests, integration tests in WordPress (lowest supported and latest), PHPCS, PHPStan, JS/CSS lint and JS tests, block build, WordPress Plugin Check and the strict pre-submission checks (`bin/presubmit/run.sh --strict`).
+- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, unit tests, integration tests in WordPress (lowest supported and latest), PHPCS, the security sniffs on changed lines, PHPStan, JS/CSS lint and JS tests, block build, WordPress Plugin Check and the strict pre-submission checks (`bin/presubmit/run.sh --strict`).
   Plugin Check fails when `Tested up to` in `readme.txt` is behind the latest WordPress,
   so bump it after testing each new WordPress version.
 - **Releases are automatic.** On each merge to `main`, the
@@ -94,8 +100,7 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
      header, and commits that to `main` (see the format below);
   4. tags the commit and publishes a GitHub release with the plugin zip
      (`releases/latest/download/<slug>.zip`).
-- **Deploys are off by default.** See below. When they are on, merging several
-  PRs in a row deploys only the newest release.
+- **WordPress.org gets a release only when you run Deploy for it.** See below.
 
 **The changelog.** Each release adds an entry like this to `readme.txt`:
 
@@ -117,14 +122,22 @@ issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  �
 
 ## Deploys
 
-The [Deploy workflow](.github/workflows/deploy.yml) runs after each release while
-the repo variable `DEPLOY_ENABLED` is `true`. Choose the target with `DEPLOY_METHOD`:
+The [Deploy workflow](.github/workflows/deploy.yml) uploads only while the repo
+variable `DEPLOY_ENABLED` is `true`. Phinomath uses `DEPLOY_METHOD=wporg`:
+
+- **Ship a release:** run **Deploy** from the Actions tab with the release's tag and
+  *deploy* ticked. The Release run says when one is waiting. To ship every release
+  automatically instead, set the repo variable `WPORG_AUTO_DEPLOY` to `true`.
+- **Update only the directory images** (`.wordpress-org/` on `main`): run **Deploy**
+  with *assets_only* and *deploy* ticked.
+
+The targets the workflow supports:
 
 | `DEPLOY_METHOD` | Target | Settings (variables / secrets) |
 |---|---|---|
 | `ftps` | FTP with TLS (shared hosting) | `FTP_PORT`, `FTP_REMOTE_PATH`, `FTP_SSL_VERIFY` / `FTP_HOST`, `FTP_USERNAME`, `FTP_PASSWORD` |
 | `ssh` | rsync over SSH | `SSH_PORT`, `SSH_REMOTE_PATH`, `SSH_DELETE` / `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` |
-| `wporg` | WordPress.org plugin SVN | `WPORG_SLUG` / `SVN_USERNAME`, `SVN_PASSWORD` (banners and icons go in `.wordpress-org/`) |
+| `wporg` | WordPress.org plugin SVN | `WPORG_SLUG`, `WPORG_AUTO_DEPLOY` / `SVN_USERNAME`, `SVN_PASSWORD` (banners and icons go in `.wordpress-org/`) |
 
 To test the connection without uploading, run **Deploy** manually from the
 Actions tab with *deploy* unticked.
